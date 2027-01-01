@@ -20,6 +20,12 @@
   if (!M.y3s) M.y3s = pick(M.y3l, [0, 2, 3, 4, 5, 6]);
   if (!M.y4s) M.y4s = pick(M.y4l, [0, 1, 2, 3, 4, 5, 7]);
   if (!M.y5s) M.y5s = pick(M.y5l, [0, 1, 2, 3, 4, 5, 7]);
+  if (!M.y6s) M.y6s = pick(M.y6, [0, 1, 3, 4, 6]);
+  if (!M.y7s) M.y7s = pick(M.y7, [0, 1, 2, 5, 6]);
+  if (!M.y5m) M.y5m = { src: M.y5l.src, path: M.y5l.path, at: [0, 2, 5, 6, 7, 8, 12, 17, 19, 22, 25, 29], stops: [[11, 76], [37, 65], [57, 75], [76, 66], [91, 68], [76, 39], [31, 50], [14, 37], [21, 16], [55, 20], [90, 13]] };
+  if (!M.y4m) M.y4m = { src: M.y4l.src, path: M.y4l.path, at: [0, 2, 4, 6, 8, 13, 16, 18, 26, 29, 34], stops: [[15, 60], [20, 76], [46, 61], [80, 62], [79, 33], [46, 44], [28, 51], [19, 14], [48, 11], [79, 13]] };
+  if (!M.y2m) M.y2m = pick(M.y2, [1, 4, 6]);
+  if (!M.y3m) M.y3m = { src: M.y3l.src, path: M.y3l.path, at: [0, 2, 4, 6, 9, 13, 15, 17, 23, 29], stops: [[16, 66], [26, 79], [50, 57], [81, 56], [72, 34], [44, 49], [21, 30], [17, 11], [58, 11]] };
   if (!M.y8s) M.y8s = pick(M.y6, [0, 2, 4, 6]);
   const STORY = window.STORY = {
     y7l: { title: 'La maison vide', text: 'A letter has arrived. Somebody has left you a house near Paris, but there is no name, no key and no address. The mist has settled on the winter road and Gaston says he knows nothing about it. Every activity you finish clears more of the road.', stops: [
@@ -57,6 +63,55 @@
       ['La maison', 'Dinner is ready. Say what you like and what you don’t.'],
       ['Le moulin', 'There is an ice cream stall by the windmill. Practise your order.'],
       ['Le jardin', 'One giant quiz, then one giant ice cream.']] },
+    y6s: { title: 'Lumière, moteur, action !', text: 'A famous director is making a film about the road to Paris, and she needs a star. The set is covered in real mist, which was not in the budget. Each activity you finish clears more of it. The premiere is under the Eiffel Tower.', stops: [
+      ['Le port', 'Scene one: a star gets out of bed. Show the director how it is done.'],
+      ['Le village', 'Scene two is set in a school. Get the times and the costumes right.'],
+      ['Le champ de lavande', 'Lunch break. Everyone is arguing about what makes a good film.'],
+      ['Le téléphérique', 'The co-star is not sure she wants to come. Persuade her.'],
+      ['La tour Eiffel', 'The last scene is yours: present your own destination to the camera.']] },
+    y7s: { title: 'Le concours', text: 'One competition, five rounds, and a place at the top of the Eiffel Tower for the winner. Gaston has entered too. The evening mist is over the road, and it clears a little with every activity you finish.', stops: [
+      ['La gare', 'Round one is in the station restaurant. You are ordering for two.'],
+      ['L’hôtel de ville', 'Round two: show the judges what you do in your spare time, in three tenses.'],
+      ['L’auberge', 'Gaston has eaten too much and needs a doctor. Help him explain.'],
+      ['L’écluse', 'Round four: convince the judges with a plan and a dream.'],
+      ['La tour Eiffel', 'The final round is an exam. Gaston has not revised.']] },
+    y5m: { title: 'Le trésor du professeur', text: 'Professor Pigeonneau, Gaston’s great-uncle, has left his fortune to anyone who can follow eleven instructions in perfect French. They are nailed to doors, trees and lamp posts all the way to Paris. Autumn mist covers the road. Every activity you finish clears more of it.', stops: [
+      ['Le port', 'Instruction one is a date. Be there on the right day.'],
+      ['La place', 'Instruction two has to be read aloud, with the right sounds.'],
+      ['L’arrêt de bus', 'The driver only takes families. Who have you got?'],
+      ['Le collège', 'The head teacher wants to know who you are.'],
+      ['L’aire de jeux', 'Somebody has buried a pencil case under the swings. What is in it?'],
+      ['L’observatoire', 'The professor taught here. Describe his classroom.'],
+      ['Le pont', 'You can see his old house from the bridge. How many rooms does it have?'],
+      ['La forêt', 'His cat is still hiding in the furniture. Where?'],
+      ['La gare', 'The clock has the answer, if you can read it.'],
+      ['Le marché', 'The professor did the same things at the same time every day. Retrace them.'],
+      ['La tour Eiffel', 'Snow is falling and the last instruction is a letter.']] },
+    y4m: { title: 'Le facteur perdu', text: 'The postman has dropped his bag and ten letters have blown away along the road to Paris. Autumn mist has hidden them all. Every activity you finish clears more of the road. Find the letters and deliver them.', stops: [
+      ['L’école', 'Letter one says only bonjour. Say it back.'],
+      ['Le portail', 'There is a name on letter two, but whose?'],
+      ['Le jardin', 'Letter three is a birthday card. How old is he?'],
+      ['Le tailleur', 'Letter four is a shopping list for school.'],
+      ['La station météo', 'The envelope is empty. Or is it?'],
+      ['Le verger', 'A letter for the whole class, stuck in a tree. Where should it go?'],
+      ['Le pont', 'The date on this one is smudged. Work it out.'],
+      ['Le chalet', 'An invitation to a party. When is it?'],
+      ['L’horloge', 'Letter nine is for somebody’s dog.'],
+      ['Le stade', 'The last letter is for you. Write back.']] },
+    y2m: { title: 'La grande photo', text: 'Grandma wants a photo of the whole family at the Eiffel Tower, but everybody is lost in the mist. Play the games and help them find the road!', stops: [
+      ['Le jardin', 'The letters have blown off the garden gate. Put them back.'],
+      ['Le village', 'There they are! Say who everybody is.'],
+      ['La tour Eiffel', 'Smile! Show your nose, your hands and your feet.']] },
+    y3m: { title: 'Le petit monstre', text: 'A small monster has woken up by the sea and wants to go home to Paris. He speaks no French at all. Teach him a little at every stop. The mist is his fault, by the way: he sneezed.', stops: [
+      ['Le phare', 'The monster does not know what day it is.'],
+      ['La plage', 'He has met a fisherman. Teach him to say hello.'],
+      ['La pâtisserie', 'He has eaten eleven cakes. How is he feeling?'],
+      ['Le cirque', 'Everything here is brightly coloured, and so is he.'],
+      ['Les animaux', 'He calls everything it. Show him un, une, le and la.'],
+      ['Le pont', 'The bridge keeper wants his name, spelled out.'],
+      ['La maison', 'How old is a monster? Count and see.'],
+      ['Le moulin', 'The miller wants a full description.'],
+      ['Le jardin', 'It is nearly Christmas, and he can see his house.']] },
     y4s: { title: 'Le trésor de Gaston', text: 'Gaston has hidden his treasure somewhere between here and Paris, and now he has forgotten where. He did leave clues. The mist covers every one of them. Finish an activity and a little more of the road appears.', stops: [
       ['L’école', 'The first clue is in the classroom. Look on, under and behind everything.'],
       ['Le jardin', 'The second clue is next to something. Next to what?'],
