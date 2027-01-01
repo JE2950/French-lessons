@@ -209,11 +209,11 @@
       box.innerHTML = `<div class="row center"><span class="timer">0.0 s</span></div><div class="matchgrid">${tiles.map((x, n) => `<button type="button" class="mt ${x.k}" data-n="${n}">${x.h}</button>`).join('')}</div>`;
       iv = setInterval(() => { const e = $('.timer', box); if (e) e.textContent = ((Date.now() - t0) / 1000).toFixed(1) + ' s'; }, 100);
       box.onclick = e => {
-        const b = e.target.closest('.mt'); if (!b || b.classList.contains('gone')) return; const x = tiles[b.dataset.n]; if (x.fr) say(x.fr, { quiet: true });
+        const b = e.target.closest('.mt'); if (!b || b.classList.contains('gone')) return; const x = tiles[b.dataset.n]; if (x.fr && !(open && tiles[open.dataset.n].i === x.i)) say(x.fr, { quiet: true });
         if (!open) { open = b; b.classList.add('sel'); return; } if (open === b) { b.classList.remove('sel'); open = null; return; }
         const y = tiles[open.dataset.n], a = open; open = null;
-        if (x.i === y.i && x.k !== y.k) { beep(true); [a, b].forEach(z => { z.classList.remove('sel'); z.classList.add('gone'); }); if (!--left) { clearInterval(iv); const s = (Date.now() - t0) / 1000, k = 'best:' + ctx.key, old = F.store.get(k); if (!old || s < old) F.store.set(k, s); box.onclick = null; ctx.finish({ pct: Math.max(0, Math.round(100 * round.length / (round.length + miss))), right: round.length, total: round.length, wrong: [], note: `${s.toFixed(1)} seconds. Best: ${Math.min(s, old || 1e9).toFixed(1)} seconds.` }); } }
-        else { miss++; beep(false); [a, b].forEach(z => { z.classList.remove('sel'); z.classList.add('shake'); setTimeout(() => z.classList.remove('shake'), 450); }); }
+        if (x.i === y.i && x.k !== y.k) { F.mark(true); say(x.fr || y.fr, { quiet: true }); [a, b].forEach(z => { z.classList.remove('sel'); z.classList.add('gone'); }); if (!--left) { clearInterval(iv); const s = (Date.now() - t0) / 1000, k = 'best:' + ctx.key, old = F.store.get(k); if (!old || s < old) F.store.set(k, s); box.onclick = null; ctx.finish({ pct: Math.max(0, Math.round(100 * round.length / (round.length + miss))), right: round.length, total: round.length, wrong: [], note: `${s.toFixed(1)} seconds. Best: ${Math.min(s, old || 1e9).toFixed(1)} seconds.` }); } }
+        else { miss++; F.mark(false); [a, b].forEach(z => { z.classList.remove('sel'); z.classList.add('shake'); setTimeout(() => z.classList.remove('shake'), 450); }); }
       };
       return { answer: () => round.map(r => r[0] + ' = ' + r[1]).join(', '), hint: () => '', destroy() { clearInterval(iv); box.onclick = null; } };
     },
@@ -266,7 +266,7 @@
     const W = t.items || [], out = [];
     W.forEach(([fr, en, p], i) => {
       const kind = w => (/^\d/.test(w[2] || '') ? 'n' : '') + (/^(je |j’|tu |ils? |elles? |nous |vous )/.test(w[0]) ? 'v' : /^(un |une |des |du |de l|le |la |les |l’|ma |mon |mes )/.test(w[0]) ? 'd' : words(w[0]).length > 1 ? 'p' : 'w');
-      const pool = W.filter((_, k) => k !== i && W[k][0] !== fr && W[k][1] !== en), same = shuffle(pool.filter(w => kind(w) === kind(W[i]))), others = same.concat(shuffle(pool.filter(w => kind(w) !== kind(W[i])))).slice(0, n - 1);   // wrong answers of the same kind come first
+      const pool = W.filter((_, k) => k !== i && W[k][0] !== fr && W[k][1] !== en && !(t.pics && p && W[k][2] === p)), same = shuffle(pool.filter(w => kind(w) === kind(W[i]))), others = same.concat(shuffle(pool.filter(w => kind(w) !== kind(W[i])))).slice(0, n - 1);   // wrong answers of the same kind come first
       if (others.length < 2) return;
       if (t.pics && p) { out.push({ pic: p, answers: [fr].concat(others.map(o => o[0])), fr }); return; }
       out.push(i % 2 ? { q: fr, answers: [en].concat(others.map(o => o[1])), fr } : { q: en, answers: [fr].concat(others.map(o => o[0])), fr });
@@ -280,7 +280,7 @@
     box.innerHTML = '<div class="ludus"></div>'; const host = box.firstChild;
     if (isBoard) {
       const set = shuffle(t.items).slice(0, 6); let left = set.length, miss = 0;
-      g = GAMES.mount(host, style, { onMatch(i, a) { const ok = set[i][0] === order2[a][0]; if (ok) { right++; left--; say(set[i][0], { quiet: true }); } else miss++; beep(ok); g.matchResult({ right: ok, item: i, ans: a }); if (!left) later(() => ctx.finish({ pct: Math.round(100 * set.length / (set.length + (style === 'find' ? miss : Math.max(0, miss - 6)))), right: set.length, total: set.length, wrong: [] }), 1000); } });
+      g = GAMES.mount(host, style, { onMatch(i, a) { const ok = set[i][0] === order2[a][0]; g.matchResult({ right: ok, item: i, ans: a }); F.mark(ok); if (ok) { right++; left--; say(set[i][0], { quiet: true }); } else miss++; if (!left) later(() => ctx.finish({ pct: Math.round(100 * set.length / (set.length + (style === 'find' ? miss : Math.max(0, miss - 6)))), right: set.length, total: set.length, wrong: [] }), 1000); } });
       const order2 = style === 'find' ? shuffle(set) : set;
       g.question({ board: { items: set.map(w => t.pics && w[2] ? { pic: w[2] } : { q: w[1] }), answers: order2.map(w => w[0]) } });
       return { answer: () => set.map(w => w[0] + ' = ' + w[1]).join(', '), hint: () => '', destroy() { alive = false; timers.forEach(clearTimeout); g.destroy(); } };

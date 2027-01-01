@@ -70,17 +70,24 @@
   }
   const hush = () => { token++; talking = false; queued = null; player.pause(); window.speechSynthesis && speechSynthesis.cancel(); };
   // iPads only allow sound after a touch: play a silent moment on the first tap so later clips start on their own.
-  const unlock = () => { removeEventListener('pointerdown', unlock); if (!player.src) { player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; player.play().catch(() => {}); } if (!fxp.src) { fxp.src = player.src.startsWith('data:') ? player.src : 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; fxp.play().catch(() => {}); } };
+  const unlock = () => { removeEventListener('pointerdown', unlock); if (!player.src) { player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; player.play().catch(() => {}); } };
   addEventListener('pointerdown', unlock);
 
   /* ---------- Sound effects ---------- */
   // The voice and the effects take turns. An effect asked for while the voice is talking waits for it to finish (or is dropped if it is stale),
   // and the voice waits for a short effect to finish. One player for all effects, so the first tap unlocks it on an iPad.
-  const fxp = new Audio(), fxLive = () => !!fxp.src && !fxp.paused && !fxp.ended; let fxFrom = 0;
-  const playFx = name => { try { fxp.volume = { wrong: .5, slot: .5 }[name] || .6; fxp.src = 'audio/fx-' + name + '.mp3'; fxFrom = Date.now(); const p = fxp.play(); if (p) p.catch(() => {}); } catch (e) {} };
+  // Effects are decoded up front and played through Web Audio, so a tick sounds the moment an answer is given.
+  const FXN = ['right', 'wrong', 'pop', 'stamp', 'slot', 'splash', 'treasure', 'wheel', 'win', 'coo', 'lamp', 'mist'], raw = {}, buf = {}, VOL = { wrong: .5, slot: .5 }; let ac = null, nowFx = null;
+  if (location.protocol !== 'file:') FXN.forEach(n => fetch('audio/fx-' + n + '.mp3').then(r => r.arrayBuffer()).then(b => { raw[n] = b; if (ac) decode(n); }).catch(() => {}));
+  const decode = n => { const b = raw[n]; if (!b || buf[n]) return; raw[n] = null; ac.decodeAudioData(b, d => { buf[n] = d; }, () => {}); };
+  const wake = () => { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; if (!ac) { ac = new C(); FXN.forEach(decode); } if (ac.state !== 'running') ac.resume(); };
+  addEventListener('pointerdown', wake, true); addEventListener('touchend', wake, true); addEventListener('keydown', wake, true);
+  const fxLive = () => !!nowFx && ac.currentTime < nowFx.end;
+  const stopFx = () => { if (!nowFx) return; try { nowFx.g.gain.setTargetAtTime(0, ac.currentTime, .03); nowFx.s.stop(ac.currentTime + .15); } catch (e) {} nowFx = null; };
+  const playFx = name => { if (!ac || !buf[name]) return; stopFx(); const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = buf[name]; g.gain.value = VOL[name] || .6; s.connect(g); g.connect(ac.destination); s.start(); nowFx = { s, g, from: ac.currentTime, end: ac.currentTime + s.buffer.duration, hold: ['right', 'wrong', 'pop', 'stamp'].includes(name) ? .38 : .9 }; };
   const fx = name => { if (store.get('mute', false)) return; if (talking) { queued = { name, at: Date.now() }; return; } playFx(name); };
   function flushFx() { const q = queued; queued = null; if (q && Date.now() - q.at < 3000) playFx(q.name); }
-  function fxDone() { return new Promise(res => { const t = setInterval(chk, 40); function chk() { if (fxLive() && Date.now() - fxFrom < 950) return; clearInterval(t); if (fxLive()) fxp.pause(); res(); } chk(); }); }
+function fxDone() { return fxLive() ? new Promise(res => { const t = setInterval(() => { if (fxLive() && ac.currentTime - nowFx.from < nowFx.hold) return; clearInterval(t); stopFx(); res(); }, 20); }) : null; }
   const beep = ok => fx(ok ? 'right' : 'wrong');
   const mark = ok => { hush(); beep(ok); };   // an answer has been given: stop reading the question, then mark it
   /* After an answer. Right: wait a second (and for the voice to finish), then carry on. Wrong: wait for Next. */
@@ -101,11 +108,13 @@
       if (/^#[0-9a-f]{3,6}$/i.test(k)) return `<span class="pic swatch" style="background:${k}"></span>`;
       if (/^\d+$/.test(k)) return `<span class="pic numeral">${k}</span>`;
       if ((window.PICS || {})[k]) return `<img class="pic" src="img/pic/${k}.webp" alt="" draggable="false">`;
-      const e = (window.EMOJI || {})[k] || k;
+      const e = (window.EMOJI || {})[k]; if (!e) return '';   // picture not drawn yet: show nothing
+     
       return `<span class="pic emoji">${esc(e)}</span>`;
     };
     return `<span class="pics pics-${size} n${n || 1}">${Array.from({ length: +n || 1 }, one).join('')}</span>`;
   }
+  const havePic = p => { const k = String(p || '').split('*')[0]; return /^#[0-9a-f]{3,6}$/i.test(k) || /^\d+$/.test(k) || !!(window.PICS || {})[k]; };
   const isPic = a => /^pic:/.test(String(a));
   const ans = a => isPic(a) ? pic(String(a).slice(4), 's') : esc(a);
 
@@ -120,7 +129,7 @@
   };
   const sayBtn = (label = 'Listen') => `<span class="saybtns"><button class="say" type="button" data-say="1">${ICON.play}<span>${label}</span></button><button class="say slow" type="button" data-say="slow">Slower</button></span>`;
 
-  window.FL = { esc, shuffle, el, $, $$, store, check, tidy, loose, noAccent, say, hush, clip, akey: key, beep, mark, goOn, fx, talking: () => talking, fxLive, pic, isPic, ans, ICON, sayBtn };
+  window.FL = { esc, shuffle, el, $, $$, store, check, tidy, loose, noAccent, say, hush, clip, akey: key, beep, mark, goOn, fx, talking: () => talking, fxLive, pic, isPic, havePic, ans, ICON, sayBtn };
 
   /* ---------- What the Ludus games expect ---------- */
   window.LB = {

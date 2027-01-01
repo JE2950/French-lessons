@@ -53,14 +53,14 @@
     let W = 0, H = 0, dpr = 1, raf = 0, last = 0, paused = false, dead = false;
     const S = { q: null, waiting: false, toks: [], pal: palette() };
     function size() {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
       W = field.clientWidth;
       // Fit the game in the window below where it starts, leaving room for the controls underneath
       const top = field.getBoundingClientRect().top + window.scrollY, below = root.querySelector('.arc-ctrl').offsetHeight + root.querySelector('.arc-help').offsetHeight + 40;
       const avail = window.innerHeight - Math.min(top, window.innerHeight * 0.5) - below;
       H = Math.round(Math.max(240, Math.min(avail, W * (style === 'mole' ? 0.72 : 0.62), 560)));
       field.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); S.toks.forEach(k => { k.w = null; });
       game.resize && game.resize(W, H);
     }
     const api = {
@@ -75,7 +75,7 @@
       const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
       if (!paused) game.step(paused || S.frozen ? 0 : dt, t / 1000);
       game.draw(t / 1000);
-      S.toks.forEach(k => { if (k.x != null) k.el.style.transform = `translate(${Math.round(k.x - k.el.offsetWidth / 2)}px,${Math.round(k.y - k.el.offsetHeight / 2)}px)`; k.el.style.opacity = k.hide ? 0 : 1; });
+      S.toks.forEach(k => { if (k.w == null) { k.w = k.el.offsetWidth; k.h = k.el.offsetHeight; } const tr = k.x != null ? `translate3d(${Math.round(k.x - k.w / 2)}px,${Math.round(k.y - k.h / 2)}px,0)` : '', op = k.hide ? 0 : 1; if (tr !== k.tr) k.el.style.transform = k.tr = tr; if (op !== k.op) { k.el.style.opacity = k.op = op; k.el.style.pointerEvents = op ? '' : 'none'; } });
       raf = requestAnimationFrame(frame);
     }
     const onKey = e => {
@@ -313,7 +313,7 @@
         holes = []; const rr = Math.min(cw * 0.3, H * 0.1); for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) holes.push({ x: cw * (c + 0.5), y: H * (0.3 + 0.27 * r), r: rr });
       },
       round(q) { n = q.answers.length; moles = []; nextPop = clock + 0.3; whack = null; api.S.toks.forEach(t => { t.hide = true; t.x = -999; t.y = -999; }); },
-      tap(j) { if (moles.some(m => m.j === j && m.up > 0.5)) { const m = moles.find(m => m.j === j); whack = { x: holes[m.h].x, y: holes[m.h].y, t: performance.now() / 1000 }; api.pick(j); } },
+      tap(j) { if (moles.some(m => m.j === j && m.up > 0.2)) { const m = moles.find(m => m.j === j); whack = { x: holes[m.h].x, y: holes[m.h].y, t: performance.now() / 1000 }; api.pick(j); } },
       key(e) {
         if (e.type !== 'keydown' || !/^[1-6]$/.test(e.key)) return false;
         g.tap(+e.key - 1); return true;
@@ -325,7 +325,7 @@
         if (!api.S.waiting && clock >= nextPop && moles.length < Math.min(3, n)) {
           const freeH = holes.map((_, i) => i).filter(i => !moles.some(m => m.h === i));
           const freeJ = [...Array(n).keys()].filter(j => !moles.some(m => m.j === j));
-          if (freeH.length && freeJ.length) moles.push({ h: freeH[Math.floor(Math.random() * freeH.length)], j: freeJ[Math.floor(Math.random() * freeJ.length)], t: 0, life: 2.4 + Math.random() * 1.2, up: 0 });
+          if (freeH.length && freeJ.length) moles.push({ h: freeH[Math.floor(Math.random() * freeH.length)], j: freeJ[Math.floor(Math.random() * freeJ.length)], t: 0, life: 3 + Math.random() * 1.2, up: 0 });
           nextPop = clock + 0.45 + Math.random() * 0.6;
         }
         moles.forEach(m => {
@@ -338,7 +338,7 @@
       },
       draw(now) {
         const c = api.ctx, mole = art('mole'), hammer = art('hammer');
-        c.fillStyle = '#9cc27a'; c.fillRect(0, 0, api.W, api.H); const fi = pic2('field'), hi = pic2('taupiniere'); if (fi) cover(c, fi, api.W, api.H);
+        c.fillStyle = '#9cc27a'; c.fillRect(0, 0, api.W, api.H); const fi = pic2('field'), hi = pic2('taupiniere'); if (fi) { const k = api.W + 'x' + api.H; if (!g.bg || g.bgk !== k) { g.bgk = k; g.bg = document.createElement('canvas'); g.bg.width = api.W; g.bg.height = api.H; cover(g.bg.getContext('2d'), fi, api.W, api.H); } c.drawImage(g.bg, 0, 0, api.W, api.H); }
         holes.forEach((h, i) => {
           if (!hi) { c.fillStyle = '#5b3d22'; c.beginPath(); c.ellipse(h.x, h.y, h.r * 1.05, h.r * 0.36, 0, 0, 7); c.fill(); }
           const m = moles.find(m => m.h === i);
@@ -362,7 +362,7 @@
     };
     api.field.addEventListener('pointerdown', e => {
       const r = api.field.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      const m = moles.find(m => { const h = holes[m.h]; return m.up > 0.5 && Math.abs(x - h.x) < h.r * 0.9 && y > h.y - h.r * 2.2 && y < h.y + h.r * 0.3; });
+      const m = moles.find(m => { const h = holes[m.h]; return m.up > 0.2 && Math.abs(x - h.x) < h.r * 1.15 && y > h.y - h.r * 2.2 && y < h.y + h.r * 0.3; });
       if (m) g.tap(m.j);
     });
     api.ctrl('');
@@ -484,18 +484,20 @@
         <span class="pc-back" aria-hidden="true"></span><span class="pc-face">${c.kind === 'q' ? L.qHTML(B.items[c.i]) : L.ansHTML(B.answers[c.i])}</span></button>`).join('')}</div>`;
       typeset();
     }
+    const sync = () => cards.forEach((c, k) => { const b = play.querySelector(`[data-card="${k}"]`); b.classList.toggle('up', !!(c.up || c.done)); b.classList.toggle('done', !!c.done); });
+    let stale = null, staleT = 0; const clearStale = () => { clearTimeout(staleT); if (stale) { stale.forEach(c => { if (!c.done) c.up = false; }); stale = null; } }, later = p => { stale = p; staleT = setTimeout(() => { if (!dead) { clearStale(); sync(); } }, 1100); };
     play.addEventListener('click', e => {
       if (busy || dead || !B) return;
       const fa = e.target.closest('[data-ans]'), pc = e.target.closest('[data-card]');
-      if (fa && style === 'find') { busy = true; fa.classList.add('picked'); B.pending = +fa.dataset.ans; opts.onMatch(cur, +fa.dataset.ans); }
+      if (fa && style === 'find') { if (fa.classList.contains('gone')) return; B.pending = +fa.dataset.ans; opts.onMatch(cur, +fa.dataset.ans); }
       if (pc && style === 'pairs') {
-        const c = cards[+pc.dataset.card]; if (c.up || c.done) return;
-        c.up = true; open.push(c); drawPairs();
+        clearStale(); const c = cards[+pc.dataset.card]; if (c.up || c.done) { sync(); return; }
+        c.up = true; open.push(c); sync();
         if (open.length === 2) {
           const [a, b] = open;
-          if (a.kind === b.kind) { busy = true; setTimeout(() => { a.up = b.up = false; open = []; busy = false; drawPairs(); }, 900); return; }
+          if (a.kind === b.kind) { open = []; later([a, b]); return; }
           const qc = a.kind === 'q' ? a : b, ac = a.kind === 'q' ? b : a;
-          busy = true; B.pending = { qc, ac }; opts.onMatch(qc.i, ac.i);
+          B.pending = { qc, ac }; opts.onMatch(qc.i, ac.i);
         }
       }
     });
@@ -513,13 +515,13 @@
       matchResult(r) {
         if (!B) return;
         if (style === 'find') {
-          if (r.right) { B.done.push(r.item); B.taken.push(r.ans); flash(true, `<b>${r.fish ? 'Found it!' : 'Correct! +' + (r.gain || 0)}</b>`, 700); }
+          if (r.right) { B.done.push(r.item); B.taken.push(r.ans); flash(true, `<b>${r.fish ? 'Found it!' : r.gain ? 'Correct! +' + r.gain : 'Correct!'}</b>`, 700); }
           else flash(false, `<b>Not quite</b><span>Try another</span>`, 1100);
-          setTimeout(() => { busy = false; drawFind(); }, r.right ? 250 : (r.lockMs || 1100));
+          const fb = play.querySelector(`[data-ans="${r.ans}"]`); if (fb) { if (r.right) { fb.classList.add('gone'); fb.disabled = true; } else { fb.classList.add('shake'); setTimeout(() => fb.classList.remove('shake'), 420); } } if (r.right) { const left = B.items.map((_, i) => i).filter(i => !B.done.includes(i)); cur = left.length ? left[0] : cur; } nextPrompt();
         } else {
           const { qc, ac } = B.pending || {};
-          if (r.right && qc) { qc.done = ac.done = true; open = []; busy = false; B.done.push(r.item); flash(true, `<b>${r.gain ? 'Pair! +' + r.gain : 'Pair!'}</b>`, 700); drawPairs(); }
-          else setTimeout(() => { if (qc) qc.up = false; if (ac) ac.up = false; open = []; busy = false; drawPairs(); }, 1000);
+          if (r.right && qc) { qc.done = ac.done = true; open = []; B.done.push(r.item); flash(true, `<b>${r.gain ? 'Pair! +' + r.gain : 'Pair!'}</b>`, 700); sync(); }
+          else { open = []; later([qc, ac].filter(Boolean)); }
         }
       },
       result() {}, pause() {},

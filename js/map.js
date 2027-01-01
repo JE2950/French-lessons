@@ -3,11 +3,57 @@
   'use strict';
   const F = window.FL, { $, $$, esc, fx } = F;
   const M = window.MAPS = {
+    y3l: { src: 'img/map/y3l.webp', path: [[1, 96], [5, 91], [12, 87.5], [22, 86], [31, 84], [39, 80], [55, 78], [69, 79], [86, 78.5], [96, 73], [98, 62.5], [94, 55.7], [83, 51], [68, 48.5], [55, 48], [44, 46.5], [34, 49], [22, 50], [12, 48], [4.5, 42], [1.5, 34], [3.5, 28], [10, 25.5], [21, 26.5], [35, 29], [52, 29], [73, 29.5], [86, 28], [91, 24.5], [93, 21.5]], at: [0, 4, 6, 9, 13, 17, 23, 29], stops: [[16, 66], [50, 57], [81, 56], [72, 34], [21, 30], [17, 11], [58, 11]] },
+    y4l: { src: 'img/map/y4l.webp', path: [[1, 98], [4.5, 91], [13, 89], [26, 88], [35, 84], [40, 82], [55, 79], [69, 78.5], [86, 79.5], [94, 76], [98, 68], [96, 59.5], [90, 54], [79, 50], [68, 48.5], [55, 48.5], [43, 50.5], [35, 48], [27, 48], [21, 48.5], [16, 50], [6.5, 44.5], [2, 36.5], [1.5, 30], [4.5, 27], [9.5, 25], [19, 27], [28, 28.5], [43, 28.5], [55, 27], [64, 28], [75, 29], [87, 27.5], [91, 24.5], [92, 21]], at: [0, 4, 6, 8, 13, 18, 26, 29, 34], stops: [[15, 60], [46, 61], [80, 62], [79, 33], [27, 33], [19, 14], [48, 11], [79, 13]] },
+    y5l: { src: 'img/map/y5l.webp', path: [[1, 97], [5, 91], [12, 87.5], [20, 84], [30, 80], [45, 79.5], [60, 79], [75, 77], [88, 72], [96, 64], [97, 57], [92, 51.5], [82, 49], [70, 48.5], [60, 50.5], [48, 50], [38, 46.5], [28, 47], [16, 48], [7, 42], [2, 33], [5, 26], [14, 23.5], [28, 26], [42, 28], [57, 28.5], [72, 30], [85, 28], [92, 23.5], [93, 21]], at: [0, 2, 6, 9, 12, 17, 22, 25, 29], stops: [[11, 76], [42, 66], [73, 67], [76, 39], [30, 39], [21, 16], [55, 20], [84, 16]] },
     y7: { src: 'img/map/y7.webp', path: [[1, 95], [6, 92.5], [15, 90.5], [26, 88], [36, 84.5], [46, 82], [56, 80], [68, 78], [80, 76], [89, 73.5], [95, 69], [97.5, 61], [96, 54], [90, 49.5], [83, 48.5], [74, 50.5], [65, 53], [57, 53], [46, 50], [36, 47], [24, 45], [12, 42.5], [6, 38], [3.5, 32.5], [5, 27], [10, 23.5], [17, 22.7], [27, 24], [38, 27], [50, 28.5], [60, 28], [72, 25.5], [83, 24], [90, 21.5]], at: [0, 3, 6, 12, 17, 23, 29, 33], stops: [[16, 79], [50, 68], [83, 62], [57, 45], [20, 32], [52, 19], [90, 13]] },
     y6: { src: 'img/map/y6.webp', path: [[4, 99], [4.5, 93], [1.5, 87], [1, 81], [3, 75.5], [8, 71], [14, 69], [20, 68.5], [30, 70], [38, 70], [45, 67.5], [48, 63], [47.5, 58.5], [46.5, 56.5], [50, 55.5], [57, 54.5], [62, 51], [63.5, 47.5], [66, 45], [62, 43], [58, 40.5], [55, 37.5], [55.5, 35], [59, 32.5], [61.5, 30.5], [61.5, 28.5], [60.5, 26.7], [66, 26.3], [74, 26.8], [80, 25.5], [84.5, 22], [84.5, 19], [82, 16], [80, 14.5], [85, 13.2], [90, 12.5]], at: [0, 7, 14, 18, 22, 26, 31, 35], stops: [[14, 78], [34, 62], [49, 46], [70, 38], [47, 26], [72, 21], [90, 11]] },
     y2: { src: 'img/map/y2.webp', path: [[1, 97], [4, 93.5], [10, 93], [20, 93.5], [28, 91.5], [33, 87], [34, 83], [40, 83], [50, 83.5], [60, 82], [66, 78], [68.5, 73], [67.5, 68.5], [74, 66.5], [82, 63], [88, 58], [89, 53], [87, 48], [81, 43.5], [72, 42.3], [64, 44.5], [57, 49], [50, 54], [40, 57.5], [28, 56], [22.5, 52], [28, 56], [40, 57.5], [50, 54], [57, 49], [64, 44.5], [66, 42], [58, 40], [54.3, 37], [56, 33.5], [50, 28.5], [46, 24.5], [52, 26.8], [62, 27], [70, 25], [74, 22], [80, 21], [86, 19.5], [86, 18]], at: [0, 6, 12, 18, 25, 34, 39, 43], stops: [[15, 80], [48, 72], [72, 54], [36, 45], [76, 36], [59, 18], [86, 12]] }
   };
+  // Painted map still to come for these two, so they borrow a starter road.
+  const pick = (m, k) => ({ src: m.src, path: m.path, at: [0, ...k.map(i => m.at[i + 1])], stops: k.map(i => m.stops[i]) });
+  if (!M.y6l) M.y6l = pick(M.y6, [0, 1, 2, 4, 5, 6]);
+  if (!M.y2l) M.y2l = pick(M.y2, [0, 1, 2, 4, 6]);
   const STORY = window.STORY = {
+    y6l: { title: 'Le carnet de voyage', text: 'A travel diary washed up in the harbour with every page blank. The mist has wiped it clean. Each activity you finish clears more of the road and writes another page. Take it all the way to Paris.', stops: [
+      ['Le port', 'Page one: the first of January. What are you going to do differently this year?'],
+      ['Le marché', 'You need provisions for the journey. Ask for some of everything.'],
+      ['Le château', 'The cook is planning a banquet. Who can eat what?'],
+      ['L’atelier', 'The dressmaker has lent you a wardrobe. Describe the look.'],
+      ['Le pont', 'The weather changes every five minutes on the bridge. Be ready for all of it.'],
+      ['L’aéroport', 'One plane, ten countries. Where does everyone go, and with which little word?']] },
+    y2l: { title: 'Le petit calendrier', text: 'The mist is back! Somebody has mixed up the whole calendar. Play the games to blow the mist away and put the year back in order.', stops: [
+      ['La maison', 'All twelve months have fallen off the wall. Put them back!'],
+      ['La plage', 'Dive under the sea. What can you see?'],
+      ['Le jardin', 'Shh! The Easter bells have been here.'],
+      ['L’horloge', 'The big clock has stopped. What time is it?'],
+      ['La tour Eiffel', 'You are nearly there. Tell the time for everyone!']] },
+    y3l: { title: 'Les œufs de Pâques', text: 'The Easter bells were flying back to Paris with their chocolate eggs when the mist came down. Now there are eggs all along the road. Every game you play clears some of it. Find them before Gaston does!', stops: [
+      ['Le phare', 'The lighthouse keeper has lost his calendar. Put the months back.'],
+      ['La pâtisserie', 'Somebody has a birthday today. Find out when everyone else’s is.'],
+      ['Le cirque', 'The circus is here for a week. Which day is the show?'],
+      ['Les animaux', 'The pet shop door is open and everyone has got out!'],
+      ['La maison', 'A big family lives here. Who is who?'],
+      ['Le moulin', 'The windmill only turns when you know the weather.'],
+      ['Le jardin de Pâques', 'The eggs are here. Use everything you know and the mist will lift.']] },
+    y4l: { title: 'La valise perdue', text: 'Gaston the pigeon has packed the wrong suitcase, and the right one is somewhere under the mist between here and Paris. He has nothing to wear and no idea what the weather will do. Every activity you finish clears more of the road.', stops: [
+      ['L’école', 'A suitcase full of uniform has turned up at the school. Name everything in it.'],
+      ['Le jardin', 'These clothes on the washing line are not Gaston’s. Whose are they?'],
+      ['Le tailleur', 'The tailor will make a new jumper if you can tell her what you like and what colour.'],
+      ['La station météo', 'The weather station has lost its reporter. You are on in five minutes.'],
+      ['Le verger', 'Every tree in the orchard is in a different season.'],
+      ['Le chalet', 'Snow! Work out what to put on before you go any further.'],
+      ['L’horloge', 'The clock in the square has stopped. Count it back to life.'],
+      ['Le stade', 'The suitcase is under the stand. One last pattern and the mist lifts from the tower.']] },
+    y5l: { title: 'Le grand voyage', text: 'Evening mist has settled on the road from the coast to Paris. Somewhere on it is Gaston the pigeon, and somebody has stolen the cheese for the Eiffel Tower party. Every activity you finish clears more of the road. Find out who did it, and get to Paris in time.', stops: [
+      ['Le port', 'The ferry has docked and there is no one to meet you. Work out how everybody is going to travel.'],
+      ['La place', 'The red bus or something faster? Say what you prefer, and give a reason.'],
+      ['Le collège', 'The school gate only opens for someone who can name every subject.'],
+      ['L’observatoire', 'The professor asks the same question about everything: why?'],
+      ['La forêt', 'The keeper of the bridge says no to everything. Learn to say it back.'],
+      ['La gare', 'The train leaves on time. Read the timetable and do not miss it.'],
+      ['Le marché', 'The cheese has gone! A stallholder saw the thief. Get a good description.'],
+      ['Le parc', 'The thief turns out to be somebody’s best friend. Write the full portrait and the last of the mist will lift.']] },
     y6: { title: 'La route de Paris', text: 'A thick mist has rolled over France and hidden the road to Paris. Gaston the pigeon is somewhere inside it, eating everybody’s baguettes. Every activity you finish clears more of the road. Follow it to the Eiffel Tower.', stops: [
       ['Le port', 'You start in the harbour with Hugo and Manon. To get past the harbour master, you have to say who everyone is.'],
       ['Le village', 'The market is open. Hugo is hungry, Manon is thirsty and the whole family is here. Who has what?'],
@@ -30,7 +76,7 @@
   const mist = new Image(); mist.src = 'img/map/mist.webp';
   const lerp = (a, b, k) => a + (b - a) * k;
   /* Progress 0 to 7 → a place along the road (an index into the path, with a fraction) */
-  const along = (m, p) => { const i = Math.min(6, Math.floor(p)), k = Math.min(1, p - i); return lerp(m.at[i], m.at[i + 1], k); };
+  const along = (m, p) => { const i = Math.min(m.at.length - 2, Math.floor(p)), k = Math.min(1, p - i); return lerp(m.at[i], m.at[i + 1], k); };
   const point = (m, a) => { const i = Math.max(0, Math.min(m.path.length - 2, Math.floor(a))), k = a - i, P = m.path; return [lerp(P[i][0], P[i + 1][0], k), lerp(P[i][1], P[i + 1][1], k)]; };
   const isDone = l => window.FLAPP.progress(l);
   const total = g => { let p = 0; for (const l of FLAPP.list(g)) { const f = isDone(l); if (f > 0) p = Math.max(p, l.n - 1 + f); } return p; };
@@ -43,7 +89,7 @@
     const hole = (x, y, r, s = 1) => { const X = x * W / 100, Y = y * H / 100, R = r * W / 100, g = c.createRadialGradient(X, Y, R * .25, X, Y, R); g.addColorStop(0, `rgba(0,0,0,${s})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.arc(X, Y, R, 0, 7); c.fill(); };
     const end = along(m, p); for (let a = 0; a <= end + .001; a += .25) { const [x, y] = point(m, a); hole(x, y, 8); } hole(...point(m, end), 9);
     m.stops.forEach((s, i) => { const f = fr ? fr[i] || 0 : Math.max(0, Math.min(1, p - i)); if (f > 0) { hole(s[0], s[1], 7 + 11 * f, .5 + .5 * f); if (f >= 1) hole(s[0], s[1], 17); } });
-    if (p >= 6.95) { hole(50, 50, 110); hole(50, 50, 110); }
+    if (p >= m.at.length - 1.05) { hole(50, 50, 110); hole(50, 50, 110); }
   }
   /* opts: from (animate), stops (show numbered stops), local (lesson number to zoom to) */
   F.mapView = (host, g, o = {}) => {
