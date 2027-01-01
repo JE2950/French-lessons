@@ -36,7 +36,7 @@
 
   /* ---------- Sound: recorded clips first, the device's French voice if a clip is missing ---------- */
   const player = new Audio(); player.preload = 'auto';
-  let token = 0;
+  let token = 0, talking = false, queued = null;
   const key = t => String(t).replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const clip = t => (window.AUDIO || {})[key(t)];
   function speakTTS(text, rate) {
@@ -48,7 +48,12 @@
     });
   }
   async function say(text, o = {}) {
-    const my = ++token; const list = [].concat(text); player.pause();
+    const my = ++token; const list = [].concat(text); player.pause(); window.speechSynthesis && speechSynthesis.cancel();
+    if (o.quiet && !list.some(clip)) { talking = false; return; }
+    talking = true; await fxDone(); if (my === token) await speakList(list, o, my);
+    if (my === token) { talking = false; flushFx(); }
+  }
+  async function speakList(list, o, my) {
     for (const t of list) {
       if (my !== token) return;
       const c = clip(t);
@@ -63,14 +68,30 @@
       if (my === token && list.length > 1) await new Promise(r => setTimeout(r, 450));
     }
   }
-  const hush = () => { token++; player.pause(); window.speechSynthesis && speechSynthesis.cancel(); };
+  const hush = () => { token++; talking = false; queued = null; player.pause(); window.speechSynthesis && speechSynthesis.cancel(); };
   // iPads only allow sound after a touch: play a silent moment on the first tap so later clips start on their own.
-  const unlock = () => { removeEventListener('pointerdown', unlock); if (!player.src) { player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; player.play().catch(() => {}); } };
+  const unlock = () => { removeEventListener('pointerdown', unlock); if (!player.src) { player.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; player.play().catch(() => {}); } if (!fxp.src) { fxp.src = player.src.startsWith('data:') ? player.src : 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='; fxp.play().catch(() => {}); } };
   addEventListener('pointerdown', unlock);
 
   /* ---------- Sound effects ---------- */
-  const FX = {}; const fx = name => { if (store.get('mute', false)) return; try { const a = FX[name] = FX[name] || new Audio('audio/fx-' + name + '.mp3'); a.volume = { wrong: .5, slot: .5, wheel: .6 }[name] || .6; a.currentTime = 0; const p = a.play(); if (p) p.catch(() => {}); } catch (e) {} };
+  // The voice and the effects take turns. An effect asked for while the voice is talking waits for it to finish (or is dropped if it is stale),
+  // and the voice waits for a short effect to finish. One player for all effects, so the first tap unlocks it on an iPad.
+  const fxp = new Audio(), fxLive = () => !!fxp.src && !fxp.paused && !fxp.ended; let fxFrom = 0;
+  const playFx = name => { try { fxp.volume = { wrong: .5, slot: .5 }[name] || .6; fxp.src = 'audio/fx-' + name + '.mp3'; fxFrom = Date.now(); const p = fxp.play(); if (p) p.catch(() => {}); } catch (e) {} };
+  const fx = name => { if (store.get('mute', false)) return; if (talking) { queued = { name, at: Date.now() }; return; } playFx(name); };
+  function flushFx() { const q = queued; queued = null; if (q && Date.now() - q.at < 3000) playFx(q.name); }
+  function fxDone() { return new Promise(res => { const t = setInterval(chk, 40); function chk() { if (fxLive() && Date.now() - fxFrom < 950) return; clearInterval(t); if (fxLive()) fxp.pause(); res(); } chk(); }); }
   const beep = ok => fx(ok ? 'right' : 'wrong');
+  const mark = ok => { hush(); beep(ok); };   // an answer has been given: stop reading the question, then mark it
+  /* After an answer. Right: wait a second (and for the voice to finish), then carry on. Wrong: wait for Next. */
+  function goOn(ok, host, cb, o = {}) {
+    let over = false; const go = () => { if (over) return; over = true; if (host.isConnected) cb(); };
+    if (ok) { const t0 = Date.now(), t = setInterval(() => { const ms = Date.now() - t0; if (!host.isConnected) return clearInterval(t); if (ms >= (o.min || 1000) && (!talking || ms > 6000)) { clearInterval(t); go(); } }, 50); return; }
+    let b = o.button;
+    if (!b) { const bar = el('div', 'nextbar', '<button class="btn primary next" type="button">Next</button>'); b = bar.firstChild; (o.after || host)[o.after ? 'after' : 'append'](bar); const was = go; b.onclick = () => { bar.remove(); hush(); was(); }; }
+    else b.onclick = () => { hush(); go(); };
+    setTimeout(() => b.isConnected && b.focus({ preventScroll: true }), 60);
+  }
 
   /* ---------- Pictures: "cat", "cat*3" (three of them), "#e0475b" (a colour), "12" (a numeral), or an emoji ---------- */
   function pic(p, size = 'm') {
@@ -99,7 +120,7 @@
   };
   const sayBtn = (label = 'Listen') => `<span class="saybtns"><button class="say" type="button" data-say="1">${ICON.play}<span>${label}</span></button><button class="say slow" type="button" data-say="slow">Slower</button></span>`;
 
-  window.FL = { esc, shuffle, el, $, $$, store, check, tidy, loose, noAccent, say, hush, clip, akey: key, beep, fx, pic, isPic, ans, ICON, sayBtn };
+  window.FL = { esc, shuffle, el, $, $$, store, check, tidy, loose, noAccent, say, hush, clip, akey: key, beep, mark, goOn, fx, talking: () => talking, fxLive, pic, isPic, ans, ICON, sayBtn };
 
   /* ---------- What the Ludus games expect ---------- */
   window.LB = {

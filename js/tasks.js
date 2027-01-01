@@ -55,13 +55,13 @@
     function judge(r) {
       if (locked) return; locked = true; const answer = type.answer(cur.item, t);
       if (!cur.again) { if (r.ok) right++; else { wrong.push(answer); queue.push({ item: cur.item, again: true }); } }
-      beep(r.ok); ctx.onAnswer && ctx.onAnswer(r.ok);
+      F.mark(r.ok); ctx.onAnswer && ctx.onAnswer(r.ok);
       const note = r.ok && r.exact === false ? ` Watch the accents: <b>${esc(r.best || answer)}</b>` : '';
       const extra = type.en ? type.en(cur.item) : cur.item.en; const why = cur.item.why;
       foot.className = 'foot show ' + (r.ok ? 'good' : 'bad');
-      foot.innerHTML = `<div class="verdict"><strong>${r.ok ? 'Correct.' : 'Not quite.'}</strong>${r.ok ? note : ` <span>Answer: <b>${ans(answer)}</b></span>`}${extra ? `<span class="muted">${esc(extra)}</span>` : ''}${why ? `<span class="why">${esc(why)}</span>` : ''}</div><button class="btn primary next" type="button">Next</button>`;
-      const n = $('.next', foot); n.onclick = next; if (!ctx.y2) setTimeout(() => alive && n.focus({ preventScroll: true }), 60);
+      foot.innerHTML = `<div class="verdict"><strong>${r.ok ? 'Correct.' : 'Not quite.'}</strong>${r.ok ? note : ` <span>Answer: <b>${ans(answer)}</b></span>`}${extra ? `<span class="muted">${esc(extra)}</span>` : ''}${why ? `<span class="why">${esc(why)}</span>` : ''}</div>${r.ok ? '' : '<button class="btn primary next" type="button">Next</button>'}`;
       const after = type.after ? type.after(cur.item, t) : null; if (after && clip(after)) say(after);
+      const q = cur; F.goOn(r.ok, foot, () => cur === q && next(), { button: $('.next', foot), min: note ? 2500 : 1000 });
     }
     next();
     return {
@@ -222,7 +222,7 @@
       const queue = shuffle(t.items), total = queue.length, wrong = []; let right = 0, cur = null, lock = false;
       box.innerHTML = `<div class="bar"><i></i></div><div class="sortcard"></div><div class="boxes b${t.boxes.length}">${t.boxes.map((b, i) => `<button type="button" class="sbox s${i}" data-i="${i}"><b>${ans(b)}</b><span></span></button>`).join('')}</div>`;
       const next = () => { cur = queue.shift(); lock = false; $('.bar i', box).style.width = 100 * (total - queue.length - (cur ? 1 : 0)) / total + '%'; if (!cur) return ctx.finish({ pct: Math.round(100 * right / total), right, total, wrong }); const s = $('.sortcard', box); s.className = 'sortcard'; s.innerHTML = (cur[2] ? pic(cur[2], 'm') : '') + `<b>${esc(cur[0])}</b>`; if (clip(cur[0])) say(cur[0]); };
-      box.onclick = e => { const b = e.target.closest('.sbox'); if (!b || lock || !cur) return; lock = true; const ok = +b.dataset.i === cur[1]; beep(ok); ctx.onAnswer && ctx.onAnswer(ok); if (ok) right++; else wrong.push(cur[0]); const home = $$('.sbox', box)[cur[1]]; b.classList.add(ok ? 'yes' : 'nope'); home.classList.add('yes'); $('span', home).insertAdjacentHTML('beforeend', `<em class="${ok ? '' : 'm'}">${esc(cur[0])}</em>`); $('.sortcard', box).classList.add('fly'); setTimeout(() => { b.classList.remove('yes', 'nope'); home.classList.remove('yes'); next(); }, ok ? 480 : 1300); };
+      box.onclick = e => { const b = e.target.closest('.sbox'); if (!b || lock || !cur) return; lock = true; const ok = +b.dataset.i === cur[1]; F.mark(ok); ctx.onAnswer && ctx.onAnswer(ok); if (ok) right++; else wrong.push(cur[0]); const home = $$('.sbox', box)[cur[1]]; b.classList.add(ok ? 'yes' : 'nope'); home.classList.add('yes'); $('span', home).insertAdjacentHTML('beforeend', `<em class="${ok ? '' : 'm'}">${esc(cur[0])}</em>`); $('.sortcard', box).classList.add('fly'); F.goOn(ok, $('.boxes', box), () => { b.classList.remove('yes', 'nope'); home.classList.remove('yes'); next(); }, { after: $('.boxes', box) }); };
       next();
       return { answer: () => cur ? cur[0] + ' → ' + t.boxes[cur[1]] : '', hint: () => t.rule || '', destroy() { box.onclick = null; } };
     },
@@ -231,7 +231,7 @@
       const cells = t.rows.map(r => r[1]);
       box.innerHTML = `<form class="vtable"><h3>${esc(t.head || '')}</h3><div class="vt">${t.rows.map(([p, , en], i) => `<label><b>${esc(p)}</b>${input({ label: p })}<span class="muted">${esc(en || '')}</span></label>`).join('')}</div><button class="btn primary">Check</button></form>${accentBar()}<div class="foot"></div>`;
       const f = $('form', box), ins = $$('input', f); let tries = 0, firstPct = null, firstWrong = [];
-      f.onsubmit = e => { e.preventDefault(); if (ins.some(i => !i.value.trim())) { ins.find(i => !i.value.trim()).focus(); return; } const res = ins.map((i, k) => check(i.value, t.rows[k][3] ? [cells[k]].concat(t.rows[k][3]) : [cells[k]])); tries++; ins.forEach((i, k) => { i.classList.toggle('right', res[k].ok); i.classList.toggle('wrong', !res[k].ok); if (res[k].ok) i.disabled = true; }); const n = res.filter(r => r.ok).length; if (firstPct == null) { firstPct = Math.round(100 * n / cells.length); firstWrong = cells.filter((_, k) => !res[k].ok); } const all = n === cells.length; beep(all); const ft = $('.foot', box); ft.className = 'foot show ' + (all ? 'good' : 'bad'); ft.innerHTML = all ? '<div class="verdict"><strong>All correct.</strong></div><button class="btn primary next" type="button">Next</button>' : `<div class="verdict"><strong>${n} of ${cells.length} correct.</strong> <span>${tries > 1 ? 'The answers are beside the red boxes. Type them in.' : 'Change the red ones.'}</span></div>`; if (!all && tries > 1) ins.forEach((i, k) => { if (!res[k].ok) $('span', i.parentNode).innerHTML = `<b class="rev">${esc(cells[k])}</b>`; }); if (all) $('.next', box).onclick = () => ctx.finish({ pct: firstPct, right: Math.round(firstPct * cells.length / 100), total: cells.length, wrong: firstWrong }); };
+      f.onsubmit = e => { e.preventDefault(); if (ins.some(i => !i.value.trim())) { ins.find(i => !i.value.trim()).focus(); return; } const res = ins.map((i, k) => check(i.value, t.rows[k][3] ? [cells[k]].concat(t.rows[k][3]) : [cells[k]])); tries++; ins.forEach((i, k) => { i.classList.toggle('right', res[k].ok); i.classList.toggle('wrong', !res[k].ok); if (res[k].ok) i.disabled = true; }); const n = res.filter(r => r.ok).length; if (firstPct == null) { firstPct = Math.round(100 * n / cells.length); firstWrong = cells.filter((_, k) => !res[k].ok); } const all = n === cells.length; beep(all); const ft = $('.foot', box); ft.className = 'foot show ' + (all ? 'good' : 'bad'); ft.innerHTML = all ? '<div class="verdict"><strong>All correct.</strong></div>' : `<div class="verdict"><strong>${n} of ${cells.length} correct.</strong> <span>${tries > 1 ? 'The answers are beside the red boxes. Type them in.' : 'Change the red ones.'}</span></div>`; if (!all && tries > 1) ins.forEach((i, k) => { if (!res[k].ok) $('span', i.parentNode).innerHTML = `<b class="rev">${esc(cells[k])}</b>`; }); if (all) F.goOn(true, ft, () => ctx.finish({ pct: firstPct, right: Math.round(firstPct * cells.length / 100), total: cells.length, wrong: firstWrong })); };
       setTimeout(() => ins[0].focus({ preventScroll: true }), 80);
       return { answer: () => t.rows.map(r => r[0] + ' ' + r[1]).join(', '), hint() { const k = ins.findIndex(i => !i.disabled && !check(i.value, [cells[k]]).ok); const j = ins.findIndex((i, n) => !i.disabled && !check(i.value, [cells[n]]).ok); return j < 0 ? '' : `${t.rows[j][0]}: starts with ${[...cells[j]][0]}`; }, destroy() {} };
     },
@@ -240,7 +240,7 @@
       const E = t.parts.filter(p => p.en); let tries = 0, pct = null, wrong = [];
       box.innerHTML = `<form class="tangled"><p>${t.parts.map(p => p.en ? `<span class="tg"><em>${esc(p.en)}</em>${input({ size: Math.max(6, p.fr.length + 2), label: p.en })}</span>` : esc(p)).join('')}</p><button class="btn primary">Check</button></form>${accentBar()}<div class="foot"></div>`;
       const f = $('form', box), ins = $$('input', f);
-      f.onsubmit = e => { e.preventDefault(); if (ins.some(i => !i.value.trim())) { ins.find(i => !i.value.trim()).focus(); return; } const res = ins.map((i, k) => check(i.value, [E[k].fr].concat(E[k].alt || []))); tries++; ins.forEach((i, k) => { i.classList.toggle('right', res[k].ok); i.classList.toggle('wrong', !res[k].ok); if (res[k].ok) i.disabled = true; else if (tries > 1) $('em', i.parentNode).textContent = E[k].fr; }); const n = res.filter(r => r.ok).length; if (pct == null) { pct = Math.round(100 * n / E.length); wrong = E.filter((_, k) => !res[k].ok).map(x => x.fr); } const all = n === E.length; beep(all); const ft = $('.foot', box); ft.className = 'foot show ' + (all ? 'good' : 'bad'); ft.innerHTML = all ? '<div class="verdict"><strong>All correct.</strong></div><button class="btn primary next" type="button">Next</button>' : `<div class="verdict"><strong>${n} of ${E.length} correct.</strong> <span>${tries > 1 ? 'The French is shown above the red boxes. Type it in.' : 'Change the red ones.'}</span></div>`; if (all) $('.next', box).onclick = () => ctx.finish({ pct, right: Math.round(pct * E.length / 100), total: E.length, wrong }); };
+      f.onsubmit = e => { e.preventDefault(); if (ins.some(i => !i.value.trim())) { ins.find(i => !i.value.trim()).focus(); return; } const res = ins.map((i, k) => check(i.value, [E[k].fr].concat(E[k].alt || []))); tries++; ins.forEach((i, k) => { i.classList.toggle('right', res[k].ok); i.classList.toggle('wrong', !res[k].ok); if (res[k].ok) i.disabled = true; else if (tries > 1) $('em', i.parentNode).textContent = E[k].fr; }); const n = res.filter(r => r.ok).length; if (pct == null) { pct = Math.round(100 * n / E.length); wrong = E.filter((_, k) => !res[k].ok).map(x => x.fr); } const all = n === E.length; beep(all); const ft = $('.foot', box); ft.className = 'foot show ' + (all ? 'good' : 'bad'); ft.innerHTML = all ? '<div class="verdict"><strong>All correct.</strong></div>' : `<div class="verdict"><strong>${n} of ${E.length} correct.</strong> <span>${tries > 1 ? 'The French is shown above the red boxes. Type it in.' : 'Change the red ones.'}</span></div>`; if (all) F.goOn(true, ft, () => ctx.finish({ pct, right: Math.round(pct * E.length / 100), total: E.length, wrong })); };
       return { answer: () => E.map(x => x.en + ' = ' + x.fr).join('; '), hint() { const j = ins.findIndex((i, n) => !i.disabled && !check(i.value, [E[n].fr]).ok); return j < 0 ? '' : `“${E[j].en}” starts like this: ${first(E[j].fr)}`; }, destroy() {} };
     },
     /* Free writing with a checklist that ticks itself */
@@ -266,7 +266,8 @@
     const W = t.items || [], out = [];
     W.forEach(([fr, en, p], i) => {
       const kind = w => (/^\d/.test(w[2] || '') ? 'n' : '') + (/^(je |j’|tu |ils? |elles? |nous |vous )/.test(w[0]) ? 'v' : /^(un |une |des |du |de l|le |la |les |l’|ma |mon |mes )/.test(w[0]) ? 'd' : words(w[0]).length > 1 ? 'p' : 'w');
-      const pool = W.filter((_, k) => k !== i && W[k][0] !== fr && W[k][1] !== en), same = shuffle(pool.filter(w => kind(w) === kind(W[i]))), others = same.concat(shuffle(pool.filter(w => kind(w) !== kind(W[i])))).slice(0, n - 1);   // wrong answers of the same kind come first if (others.length < 2) return;
+      const pool = W.filter((_, k) => k !== i && W[k][0] !== fr && W[k][1] !== en), same = shuffle(pool.filter(w => kind(w) === kind(W[i]))), others = same.concat(shuffle(pool.filter(w => kind(w) !== kind(W[i])))).slice(0, n - 1);   // wrong answers of the same kind come first
+      if (others.length < 2) return;
       if (t.pics && p) { out.push({ pic: p, answers: [fr].concat(others.map(o => o[0])), fr }); return; }
       out.push(i % 2 ? { q: fr, answers: [en].concat(others.map(o => o[1])), fr } : { q: en, answers: [fr].concat(others.map(o => o[0])), fr });
     });
@@ -286,7 +287,7 @@
     }
     const bank = isWord ? shuffle(t.items.filter(w => w[0].replace(/[^\p{L}]/gu, '').length <= 14)).slice(0, Math.min(n, 6)) : shuffle(quizBank(t, t.choices || 4)).slice(0, n);
     const over = () => ctx.finish({ pct: Math.round(100 * right / bank.length), right, total: bank.length, wrong });
-    const settle = (ok, a, lock) => { beep(ok); ctx.onAnswer && ctx.onAnswer(ok); if (ok) right++; else wrong.push(a); done++; if (cur.fr && clip(cur.fr)) say(cur.fr); later(() => (done < bank.length ? next() : over()), lock || (ok ? 1100 : 2400)); };
+    const settle = (ok, a) => { F.mark(ok); ctx.onAnswer && ctx.onAnswer(ok); if (ok) right++; else wrong.push(a); done++; if (cur.fr && clip(cur.fr)) say(cur.fr); F.goOn(ok, host, () => alive && (done < bank.length ? next() : over()), { after: host }); };
     g = GAMES.mount(host, style, {
       onPick(i) { const ok = i === cur.correct; g.result({ right: ok, correctIndex: cur.correct, choice: i }); settle(ok, cur.right); },
       onType(txt) { const ok = F.noAccent(txt).replace(/[^a-z]/gi, '').toLowerCase() === F.noAccent(cur.fr).replace(/[^a-z]/gi, '').toLowerCase(); g.result({ right: ok, answer: cur.fr }); settle(ok, cur.fr); },
@@ -315,11 +316,11 @@
       $$('.fa button', box).forEach(b => b.onclick = () => pick(+b.dataset.j));
     }
     function pick(j) {
-      const ok = j === cur.correct; $$('.fa button', box).forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === cur.correct); b.classList.toggle('wrong', !ok && k === j); }); beep(ok); if (cur.fr && clip(cur.fr)) say(cur.fr);
-      if (!ok) { streak = 0; wrong.push(cur.right); setTimeout(() => { if (alive) { i++; q(); } }, 2200); return; }
+      const ok = j === cur.correct; $$('.fa button', box).forEach((b, k) => { b.disabled = true; b.classList.toggle('right', k === cur.correct); b.classList.toggle('wrong', !ok && k === j); }); F.mark(ok); if (cur.fr && clip(cur.fr)) say(cur.fr);
+      if (!ok) { streak = 0; wrong.push(cur.right); F.goOn(false, $('.sea', box), () => { if (alive) { i++; q(); } }); return; }
       right++; streak++; const o = ODDS[lure()]; let r = Math.random() * 100, k = 0; while (k < 4 && r >= o[k]) { r -= o[k]; k++; }
       const T = TIER[k], n = T[4][Math.floor(Math.random() * T[4].length)], v = Math.round((T[2] + (T[3] - T[2]) * Math.pow(Math.random(), 1.5)) * 10) / 10; francs += v; bag.push({ n, v, t: k });
-      fx('splash'); setTimeout(() => { if (!alive) return; if (k > 1) fx('treasure'); box.innerHTML = `<div class="sea">${hud()}<button type="button" class="catch" style="--t:${T[1]}"><span class="tier">${T[0]}</span><img src="img/catches/french-${slug(n)}.webp" alt=""><b>${esc(n)}</b><span>${Math.round(v * 10).toLocaleString('en-GB')} francs</span><i>Tap to cast again</i></button></div>`; $('.catch', box).onclick = () => { i++; q(); }; }, 650);
+      fx('splash'); setTimeout(() => { if (!alive) return; if (k > 1) fx('treasure'); box.innerHTML = `<div class="sea">${hud()}<button type="button" class="catch" style="--t:${T[1]}"><span class="tier">${T[0]}</span><img src="img/catches/french-${slug(n)}.webp" alt=""><b>${esc(n)}</b><span>${Math.round(v * 10).toLocaleString('en-GB')} francs</span></button></div>`; const was = i, on = () => { if (alive && i === was) { i++; q(); } }; $('.catch', box).onclick = on; F.goOn(true, $('.sea', box), on, { min: 1200 }); }, 650);
     }
     q(); return { answer: () => cur ? cur.right : '', hint: () => '', destroy() { alive = false; } };
   }
