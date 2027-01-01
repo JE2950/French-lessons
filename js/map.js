@@ -14,7 +14,65 @@
   const pick = (m, k) => ({ src: m.src, path: m.path, at: [0, ...k.map(i => m.at[i + 1])], stops: k.map(i => m.stops[i]) });
   if (!M.y6l) M.y6l = pick(M.y6, [0, 1, 2, 4, 5, 6]);
   if (!M.y2l) M.y2l = pick(M.y2, [0, 1, 2, 4, 6]);
+  if (!M.y7l) M.y7l = { src: M.y7.src, path: M.y7.path, at: [0, 3, 6, 12, 17, 23, 28, 30, 33], stops: [[16, 79], [50, 68], [83, 62], [57, 45], [20, 32], [46, 23], [60, 22], [90, 13]] };
+  if (!M.y8l) M.y8l = { src: M.y5l.src, path: M.y5l.path, at: [0, 2, 5, 6, 9, 12, 17, 22, 25, 29], stops: [[11, 76], [37, 66], [57, 74], [79, 67], [76, 39], [30, 49], [21, 16], [55, 20], [90, 13]] };
+  if (!M.y2s) M.y2s = pick(M.y2, [0, 5, 6]);
+  if (!M.y3s) M.y3s = pick(M.y3l, [0, 2, 3, 4, 5, 6]);
+  if (!M.y4s) M.y4s = pick(M.y4l, [0, 1, 2, 3, 4, 5, 7]);
+  if (!M.y5s) M.y5s = pick(M.y5l, [0, 1, 2, 3, 4, 5, 7]);
+  if (!M.y8s) M.y8s = pick(M.y6, [0, 2, 4, 6]);
   const STORY = window.STORY = {
+    y7l: { title: 'La maison vide', text: 'A letter has arrived. Somebody has left you a house near Paris, but there is no name, no key and no address. The mist has settled on the winter road and Gaston says he knows nothing about it. Every activity you finish clears more of the road.', stops: [
+      ['La gare', 'The night train waits until you have made a promise for the new year. Make several.'],
+      ['L’hôtel de ville', 'The clerk has a list of empty houses. Describe the one in the letter.'],
+      ['L’auberge', 'Every window is lit and nobody is home. Go from room to room.'],
+      ['Le moulin', 'The miller built the furniture. He can draw the bedroom if you say where everything goes.'],
+      ['Le château en ruine', 'The ghost will talk once somebody has done the housework.'],
+      ['La péniche', 'The bargeman hands you an envelope of money. What have you received, and what will you do with it?'],
+      ['L’écluse', 'The lock keeper opens the gates for anyone who can ask a proper question.'],
+      ['La tour Eiffel', 'The last clue is the owner’s job. Ask everyone on the way up what they do.']] },
+    y8l: { title: 'Le dernier message', text: 'A spy has vanished on the road to Paris and left nine messages behind her. Each one is hidden in an ordinary conversation: a waiter, a shopkeeper, a man at the station. The mist is thick and Gaston has eaten the map. Get every conversation right and the road clears.', stops: [
+      ['L’embarcadère', 'The ferry has a restaurant. Order dinner and check under the plate.'],
+      ['La place du marché', 'She bought one thing in every shop here. Find out what.'],
+      ['L’arrêt de bus', 'The driver gives directions once. Follow them exactly.'],
+      ['Le pensionnat', 'The old school lets rooms to travellers. She stayed for three nights.'],
+      ['L’observatoire', 'The astronomer writes down every train he sees. Read his notes on the 24-hour clock.'],
+      ['Le pont de bois', 'Somebody has invited you to meet on the bridge. Accept, or find a good excuse.'],
+      ['La gare', 'The stationmaster saw her last winter. Ask him what it was like.'],
+      ['Les halles', 'Two witnesses, two stories. Compare them and work out who never tells the truth.'],
+      ['La tour Eiffel', 'The last message is a page of plain French. Read it to the end before you answer it.']] },
+    y8s: { title: 'Mission Paris', text: 'Four meetings stand between you and the tower. The first is a conversation with a stranger. The last is a letter. The summer mist is thin, but it only lifts for accurate French.', stops: [
+      ['Le port', 'The harbour master plays every part: waiter, doctor, policeman. Be ready for him.'],
+      ['Le château', 'The countess asks about your life and expects more than one sentence.'],
+      ['Le téléphérique', 'The signal is poor in the mountains. Listen for the numbers.'],
+      ['La tour Eiffel', 'One paper, one pen. Finish what you started.']] },
+    y2s: { title: 'La grande fête', text: 'There is a big party at the Eiffel Tower this summer, and you are invited! Play the games to blow the mist off the road.', stops: [
+      ['La maison', 'What day is the party? Learn the days and find out.'],
+      ['La fête', 'Somebody has a birthday. When is yours?'],
+      ['La tour Eiffel', 'Blue, white and red! The party has started.']] },
+    y3s: { title: 'La glace géante', text: 'The biggest ice cream in France is waiting under the Eiffel Tower, and it is starting to melt. Gaston is on his way. The mist is still on the road, so play the games to clear it, and get there first!', stops: [
+      ['Le phare', 'The lighthouse keeper wants to know where you live before he lets you past.'],
+      ['Le cirque', 'The circus travels to the sea, the mountains and the farm. Follow it.'],
+      ['Les animaux', 'Count them all, from thirty-one to sixty.'],
+      ['La maison', 'Dinner is ready. Say what you like and what you don’t.'],
+      ['Le moulin', 'There is an ice cream stall by the windmill. Practise your order.'],
+      ['Le jardin', 'One giant quiz, then one giant ice cream.']] },
+    y4s: { title: 'Le trésor de Gaston', text: 'Gaston has hidden his treasure somewhere between here and Paris, and now he has forgotten where. He did leave clues. The mist covers every one of them. Finish an activity and a little more of the road appears.', stops: [
+      ['L’école', 'The first clue is in the classroom. Look on, under and behind everything.'],
+      ['Le jardin', 'The second clue is next to something. Next to what?'],
+      ['Le tailleur', 'The tailor’s children know where the third clue is, but they only talk to people who will play.'],
+      ['La station météo', 'The radio is live. Everybody in the studio is singing, dancing or drawing.'],
+      ['Le verger', 'The gardener will trade a clue for the whole of one short verb.'],
+      ['Le chalet', 'The twins in the chalet want to know who you are before they open the door.'],
+      ['Le stade', 'The last clue is a challenge on everything you know. The treasure is under the winner’s cup.']] },
+    y5s: { title: 'Le zoo de Gaston', text: 'Gaston has opened a travelling zoo and lost all the animals in the mist. They are scattered along the road to Paris. Every activity you finish clears more of the road and brings one of them home.', stops: [
+      ['Le port', 'Two mice, three horses and a green tortoise have just got off the boat. Write down what you see.'],
+      ['La place', 'The vet has set up in the square. One of the animals is not well.'],
+      ['Le collège', 'The parrot is at the school. It belongs to somebody’s family, but whose?'],
+      ['L’observatoire', 'The professor has taken a photo of the thieves. Describe them.'],
+      ['La forêt', 'The café in the forest sells pancakes and information.'],
+      ['La gare', 'The snake is on tomorrow’s train. What are you going to do?'],
+      ['Le parc', 'Everyone is found, and Gaston needs a holiday. Plan it for him.']] },
     y6l: { title: 'Le carnet de voyage', text: 'A travel diary washed up in the harbour with every page blank. The mist has wiped it clean. Each activity you finish clears more of the road and writes another page. Take it all the way to Paris.', stops: [
       ['Le port', 'Page one: the first of January. What are you going to do differently this year?'],
       ['Le marché', 'You need provisions for the journey. Ask for some of everything.'],

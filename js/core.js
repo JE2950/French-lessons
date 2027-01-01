@@ -136,7 +136,7 @@ function fxDone() { return fxLive() ? new Promise(res => { const t = setInterval
     esc, shuffle: a => { const b = shuffle(a); for (let i = 0; i < a.length; i++) a[i] = b[i]; return a; },
     isImg: isPic, ansHTML: ans,
     qHTML: q => q.html || (q.pic ? pic(q.pic, 'm') : '') + (q.q ? `<div class="qtext">${esc(q.q)}</div>` : ''),
-    foldLetter: c => noAccent(String(c || '')).toLowerCase(),
+    foldLetter: c => noAccent(String(c || '')).toLowerCase().replace('œ', 'o'), // the o key uncovers œ
     answerShape: a => [...String(a).trim()].map(c => /\p{L}/u.test(c) ? '_' : c)
   };
   window.THEME = { current: 'french', keyLabel: j => String(j + 1) };
