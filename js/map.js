@@ -15,6 +15,14 @@
       ['Les Alpes', 'The mist is thickest up here. Work out where everybody is going before the cable car leaves.'],
       ['L’aqueduc', 'Paris is close. Make your plans: what are you going to do when you get there?'],
       ['Paris', 'The last of the mist. Use everything you have learnt to reach the top of the tower.']] },
+    y7: { title: 'La nuit sur la route de Paris', text: 'The mist is back, and this time it came at night. The lanterns on the road to Paris have gone out and the Eiffel Tower is dark. Gaston was the last bird seen near the switch. Every activity you finish clears the road and brings the light closer.', stops: [
+      ['La gare', 'The last train has gone and nobody will give you a straight answer. Ask better questions.'],
+      ['Le collège', 'The school is locked for the night. Three families of verbs open three doors.'],
+      ['Le restaurant', 'Warm windows at last. Order dinner before Gaston reaches the bread.'],
+      ['Le moulin', 'The miller will let you cross the river, once you have done what you must.'],
+      ['Le château', 'You have to spend the night in a ruined castle. Keep to your routine.'],
+      ['Le canal', 'Morning on the water. Tell the lock-keeper everything that happened yesterday.'],
+      ['La tour Eiffel', 'You are here. Use the past, the present and the future to switch the lights back on.']] },
     y2: { title: 'La route de Paris', text: 'Mist has covered the road to Paris. Every game you play blows some of it away. Can you find the Eiffel Tower?', stops: [
       ['La maison', 'Knock on the red door. Say hello!'], ['Le jardin', 'The flowers have lost their names. What colour are they?'], ['La ferme', 'Who is hiding in the mist? Listen for the animals.'], ['La cabane', 'Everyone here has a pet. What have you got?'], ['Le village', 'Meet all the families in the village.'], ['La fête', 'It is a birthday party. How old is everybody?'], ['La tour Eiffel', 'You are nearly there. Tell everyone all about you.']] }
   };

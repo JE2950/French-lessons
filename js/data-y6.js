@@ -205,7 +205,7 @@ addLesson({
   ],
   extra: [
     { type: 'tangled', parts: ['Le week-end, ', { en: 'I play', fr: 'je joue' }, ' au rugby avec mon frère. Ma sœur ', { en: 'listens to', fr: 'écoute' }, ' de la musique et ', { en: 'she dances', fr: 'elle danse' }, '. Mes parents ', { en: 'work', fr: 'travaillent' }, ' beaucoup. Le soir, ', { en: 'we eat', fr: 'nous mangeons', alt: ['on mange'] }, ' une pizza et ', { en: 'we watch', fr: 'nous regardons', alt: ['on regarde'] }, ' un film.'] },
-    { type: 'write', task: 'Write about a normal weekend: what you do, what your family does and one thing you don’t do.', checks: [['je or j’ with a verb', '\\b(je |j\')\\S+e\\b'], ['il or elle with a verb', '\\b(il|elle) \\S+e\\b'], ['nous …ons', '\\bnous \\S+ons\\b'], ['ils or elles …ent', '\\b(ils|elles|parents|amis) \\S+ent\\b'], ['ne … pas', '\\bn(e |\')\\S+ pas\\b']], start: 'Start with: Le week-end, je…', model: 'Le week-end, je joue au foot. Ma sœur écoute de la musique. Nous mangeons une pizza. Mes parents travaillent dans le jardin. Je ne danse pas !' }
+    { type: 'write', task: 'Write about a normal weekend: what you do, what your family does and one thing you don’t do.', checks: [['je or j’ with a verb', '\\b(je |j\')\\S+e\\b'], ['another person: il, elle, ma sœur, mon père…', '\\b(il|elle|sœur|frère|père|mère) \\S+e\\b'], ['nous …ons', '\\bnous \\S+ons\\b'], ['ils or elles …ent', '\\b(ils|elles|parents|amis) \\S+ent\\b'], ['ne … pas', '\\bn(e |\')\\S+ pas\\b']], start: 'Start with: Le week-end, je…', model: 'Le week-end, je joue au foot. Ma sœur écoute de la musique. Nous mangeons une pizza. Mes parents travaillent dans le jardin. Je ne danse pas !' }
   ],
   short: 'Skip Which ending? and Sylla-bees.',
   notes: {
