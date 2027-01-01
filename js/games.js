@@ -8,8 +8,14 @@
     etre: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'], avoir: ['ai', 'as', 'a', 'avons', 'avez', 'ont'], aller: ['vais', 'vas', 'va', 'allons', 'allez', 'vont'],
     faire: ['fais', 'fais', 'fait', 'faisons', 'faites', 'font'], prendre: ['prends', 'prends', 'prend', 'prenons', 'prenez', 'prennent'], boire: ['bois', 'bois', 'boit', 'buvons', 'buvez', 'boivent'],
     pouvoir: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'], vouloir: ['veux', 'veux', 'veut', 'voulons', 'voulez', 'veulent'], devoir: ['dois', 'dois', 'doit', 'devons', 'devez', 'doivent'],
+    mettre: ['mets', 'mets', 'met', 'mettons', 'mettez', 'mettent'], voir: ['vois', 'vois', 'voit', 'voyons', 'voyez', 'voient'], lire: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
+    dire: ['dis', 'dis', 'dit', 'disons', 'dites', 'disent'], écrire: ['écris', 'écris', 'écrit', 'écrivons', 'écrivez', 'écrivent'], venir: ['viens', 'viens', 'vient', 'venons', 'venez', 'viennent'],
+    partir: ['pars', 'pars', 'part', 'partons', 'partez', 'partent'], sortir: ['sors', 'sors', 'sort', 'sortons', 'sortez', 'sortent'], dormir: ['dors', 'dors', 'dort', 'dormons', 'dormez', 'dorment'],
+    recevoir: ['reçois', 'reçois', 'reçoit', 'recevons', 'recevez', 'reçoivent'], savoir: ['sais', 'sais', 'sait', 'savons', 'savez', 'savent'], apprendre: ['apprends', 'apprends', 'apprend', 'apprenons', 'apprenez', 'apprennent'],
+    comprendre: ['comprends', 'comprends', 'comprend', 'comprenons', 'comprenez', 'comprennent'], ouvrir: ['ouvre', 'ouvres', 'ouvre', 'ouvrons', 'ouvrez', 'ouvrent'], courir: ['cours', 'cours', 'court', 'courons', 'courez', 'courent'],
+    acheter: ['achète', 'achètes', 'achète', 'achetons', 'achetez', 'achètent'], appeler: ['appelle', 'appelles', 'appelle', 'appelons', 'appelez', 'appellent'],
     lever: ['lève', 'lèves', 'lève', 'levons', 'levez', 'lèvent'], préférer: ['préfère', 'préfères', 'préfère', 'préférons', 'préférez', 'préfèrent']
-  }, INF = { etre: 'être' }, PART = { faire: 'fait', prendre: 'pris', boire: 'bu', voir: 'vu', lire: 'lu', avoir: 'eu', etre: 'été', mettre: 'mis' };
+  }, INF = { etre: 'être' }, PART = { faire: 'fait', prendre: 'pris', boire: 'bu', voir: 'vu', lire: 'lu', avoir: 'eu', etre: 'été', mettre: 'mis', écrire: 'écrit', dire: 'dit', recevoir: 'reçu', savoir: 'su', apprendre: 'appris', comprendre: 'compris', ouvrir: 'ouvert', courir: 'couru', pouvoir: 'pu', vouloir: 'voulu', devoir: 'dû' };
   const PRO = [['je', 'I'], ['tu', 'you'], ['il', 'he'], ['elle', 'she'], ['on', 'we'], ['nous', 'we'], ['vous', 'you (plural)'], ['ils', 'they'], ['elles', 'they (girls)']], PI = [0, 1, 2, 2, 2, 3, 4, 5, 5];
   const vowel = v => /^[aeiouhéèêà]/i.test(v);   // every h verb here has a silent h
   const part = v => PART[v] || (/er$/.test(v) ? v.slice(0, -2) + 'é' : /ir$/.test(v) ? v.slice(0, -1) : v.slice(0, -2) + 'u');

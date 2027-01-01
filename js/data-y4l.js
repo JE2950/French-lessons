@@ -199,7 +199,7 @@ addLesson({
 });
 
 addLesson({
-  group: 'y4l', n: 8, verbs: ['jouer', 'regarder', 'ecouter', 'danser'], title: 'Les verbes en -er', sub: 'One pattern that unlocks hundreds of verbs',
+  group: 'y4l', n: 8, verbs: ['jouer', 'regarder', 'écouter', 'danser'], title: 'Les verbes en -er', sub: 'One pattern that unlocks hundreds of verbs',
   words: [['jouer', 'to play', 'ballon'], ['regarder', 'to watch', 'tele'], ['écouter', 'to listen to', 'musique'], ['chanter', 'to sing', 'chanter'], ['danser', 'to dance', 'danser'], ['nager', 'to swim', 'nager'], ['dessiner', 'to draw', 'dessiner'], ['parler', 'to speak', 'parler'], ['aimer', 'to like', 'content'], ['porter', 'to wear', 'habiller'], ['la télé', 'the TV'], ['la musique', 'music'], ['avec', 'with']],
   learn: [
     { h: 'To play, I play', rows: [['jouer', 'to play'], ['je joue', 'I play'], ['danser', 'to dance'], ['je danse', 'I dance']], tip: 'The dictionary form ends in -er and means to do something. Take off -er, then add the ending for the person.' },
