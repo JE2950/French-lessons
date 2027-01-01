@@ -108,8 +108,8 @@
     },
     /* Follow the echo: a longer and longer list to tap in order */
     simon(box, t, ctx) {
-      const W = shuffle(t.items.filter(w => w[2])).slice(0, 6), seq = []; let at = 0, best = 0, lives = 2, busy = true, alive = true; const wrong = [], goal = t.goal || 5;
-      box.innerHTML = `<div class="row center">${F.sayBtn('Listen again')}<span class="muted st"></span></div><div class="bgrid s6">${W.map((w, i) => `<button type="button" data-i="${i}">${pic(w[2], 's')}</button>`).join('')}</div>`;
+      const drawn = t.items.filter(w => w[2]), W = shuffle(drawn.length > 3 ? drawn : t.items).slice(0, 6), seq = []; let at = 0, best = 0, lives = 2, busy = true, alive = true; const wrong = [], goal = t.goal || 5;
+      box.innerHTML = `<div class="row center">${F.sayBtn('Listen again')}<span class="muted st"></span></div><div class="bgrid s6">${W.map((w, i) => `<button type="button" data-i="${i}">${w[2] ? pic(w[2], 's') : `<span>${esc(w[1])}</span>`}</button>`).join('')}</div>`;
       const play = async slow => { busy = true; $('.st', box).textContent = `${seq.length} to remember`; await say(seq.map(i => W[i][0]), { slow }); busy = false; }, add = () => { if (!alive) return; let n; do n = Math.floor(Math.random() * W.length); while (n === seq[seq.length - 1]); seq.push(n); at = 0; play(); };
       $$('.say', box).forEach(b => b.onclick = () => { at = 0; play(b.dataset.say === 'slow'); });
       $('.bgrid', box).onclick = e => { const b = e.target.closest('[data-i]'); if (!b || busy) return; const i = +b.dataset.i; if (i === seq[at]) { fx('pop'); b.classList.add('lit'); setTimeout(() => b.classList.remove('lit'), 250); at++; if (at >= seq.length) { best = seq.length; busy = true; fx('right'); if (best >= goal) return fin(); setTimeout(add, 800); } } else { fx('wrong'); wrong.push(W[seq[at]][0]); lives--; at = 0; if (!lives) return fin(); setTimeout(() => alive && play(true), 700); } };
