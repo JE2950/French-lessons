@@ -25,11 +25,12 @@
   const input = (o = {}) => `<input class="fr ${o.cls || ''}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" ${o.max ? `maxlength="${o.max}"` : ''} ${o.size ? `style="width:${o.size}ch"` : ''} aria-label="${esc(o.label || 'Your answer')}" placeholder="${esc(o.ph || '')}">`;
 
   /* ---------- Passages (reading, or listening with the words hidden) ---------- */
+  const keep = s => esc(s).replace(/ ([!?:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');   // French punctuation stays on the line of its word
   const line = l => Array.isArray(l) ? (l.length > 2 ? { who: l[0], fr: l[1], en: l[2] } : { fr: l[0], en: l[1] }) : { fr: l };
   function passage(t, listening) {
     const L = t.text.map(line);
-    const body = `<div class="lines">${L.map(l => `<p>${l.who ? `<b>${esc(l.who)}</b>` : ''}<span>${esc(l.fr)}</span></p>`).join('')}</div>`;
-    const box = el('div', 'passage' + (listening ? ' hidden-text' : ''), `${t.textTitle ? `<h4>${esc(t.textTitle)}</h4>` : ''}<div class="passage-tools">${sayBtn(listening ? 'Play' : 'Hear it')}</div>${listening ? '<p class="muted hide-note">Listen first. The words appear when you finish.</p>' : ''}${body}`);
+    const body = `<div class="lines">${L.map(l => `<p>${l.who ? `<b>${esc(l.who)}</b>` : ''}<span>${keep(l.fr)}</span></p>`).join('')}</div>`;
+    const box = el('div', 'passage' + (listening ? ' hidden-text' : ''), `${t.textTitle ? `<h4>${keep(t.textTitle)}</h4>` : ''}<div class="passage-tools">${sayBtn(listening ? 'Play' : 'Hear it')}</div>${listening ? '<p class="muted hide-note">Listen first. The words appear when you finish.</p>' : ''}${body}`);
     $$('.say', box).forEach(b => b.onclick = () => say(L.map(l => l.fr), { slow: b.dataset.say === 'slow' }));
     return box;
   }

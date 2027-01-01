@@ -26,6 +26,11 @@
   if (!M.y4m) M.y4m = { src: M.y4l.src, path: M.y4l.path, at: [0, 2, 4, 6, 8, 13, 16, 18, 26, 29, 34], stops: [[15, 60], [20, 76], [46, 61], [80, 62], [79, 33], [46, 44], [28, 51], [19, 14], [48, 11], [79, 13]] };
   if (!M.y2m) M.y2m = pick(M.y2, [1, 4, 6]);
   if (!M.y3m) M.y3m = { src: M.y3l.src, path: M.y3l.path, at: [0, 2, 4, 6, 9, 13, 15, 17, 23, 29], stops: [[16, 66], [26, 79], [50, 57], [81, 56], [72, 34], [44, 49], [21, 30], [17, 11], [58, 11]] };
+  if (!M.y6m) M.y6m = { src: M.y6.src, path: M.y6.path, at: [0, 7, 14, 18, 20, 22, 24, 27, 31, 35], stops: [[14, 78], [34, 62], [49, 46], [53, 38], [74, 39], [47, 26], [66, 31], [72, 21], [90, 11]] };
+  if (!M.y7m) M.y7m = { src: M.y7.src, path: M.y7.path, at: M.y7.at, stops: M.y7.stops };
+  if (!M.y8m) M.y8m = { src: M.y5l.src, path: M.y5l.path, at: [0, 2, 3, 5, 6, 7, 12, 17, 19, 22, 25, 27, 29], stops: [[11, 76], [26, 89], [37, 65], [57, 75], [79, 67], [76, 39], [31, 50], [14, 37], [21, 16], [55, 20], [74, 31], [90, 13]] };
+  if (!M.y4x) M.y4x = pick(M.y4l, [0, 2, 3, 5, 7]);
+  if (!M.y5x) M.y5x = pick(M.y5l, [0, 2, 4, 7]);
   if (!M.y8s) M.y8s = pick(M.y6, [0, 2, 4, 6]);
   const STORY = window.STORY = {
     y7l: { title: 'La maison vide', text: 'A letter has arrived. Somebody has left you a house near Paris, but there is no name, no key and no address. The mist has settled on the winter road and Gaston says he knows nothing about it. Every activity you finish clears more of the road.', stops: [
@@ -112,6 +117,48 @@
       ['La maison', 'How old is a monster? Count and see.'],
       ['Le moulin', 'The miller wants a full description.'],
       ['Le jardin', 'It is nearly Christmas, and he can see his house.']] },
+    y6m: { title: 'L’agence de voyage', text: 'The Paris tourist office has run out of leaflets, and the only person who can write a new one is you. Travel the road, visit every town on it and take notes. Autumn mist has hidden all the signposts, and each activity you finish uncovers a few more.', stops: [
+      ['Le port', 'The training day. Learn to ask for everything you need.'],
+      ['Le village', 'Your first town. Write down what there is.'],
+      ['Le château', 'The count complains that there is nothing to do. Write that down too.'],
+      ['Le carrefour', 'The signposts are bare. Ask for directions, and give some.'],
+      ['Le champ de lavande', 'The farmer’s map has everything on it except the names.'],
+      ['Le village de montagne', 'What can a visitor do here? Try all of it.'],
+      ['Le téléphérique', 'Hugo wants to come along. Is he free?'],
+      ['Le pont', 'Time to write the leaflet.'],
+      ['La tour Eiffel', 'It is December, and visitors have come from all over the French-speaking world.']] },
+    y7m: { title: 'Le fantôme du train de nuit', text: 'Every autumn a ghost boards the night train and asks the passengers the same seven questions. Nobody has ever answered them all. The mist on the line will not lift until somebody does.', stops: [
+      ['La gare', 'The ghost takes out a photograph. Describe the family in it.'],
+      ['Le collège', 'He would like to know what people do for fun these days.'],
+      ['Le restaurant', 'He is still wearing his old uniform. What is yours like?'],
+      ['Le moulin', 'He went to school here in 1890. Show him how things have changed.'],
+      ['Les ruines', 'His timetable has been in his pocket all this time.'],
+      ['L’écluse', 'Now it is his turn to answer. Where did he go that night?'],
+      ['La tour Eiffel', 'It is Christmas Eve. Tell him about last year, this year and next.']] },
+    y8m: { title: 'Douze témoins', text: 'The Eiffel Tower’s lights went out at midnight, and twelve people saw something. You are the detective. Interview them one by one along the road to Paris. Every witness answers in a different tense, and the mist keeps rolling back in until the story makes sense.', stops: [
+      ['L’embarcadère', 'The first witness will talk about nobody but his family.'],
+      ['Le kiosque', 'A teacher on his way home. He remembers everything except the time.'],
+      ['La place', 'What did she do that night, minute by minute?'],
+      ['L’arrêt de bus', 'He has been waiting for this bus since 1987.'],
+      ['Le collège', 'She says she was abroad. Check her story.'],
+      ['L’observatoire', 'The astronomer saw it happen. He tells it in the present, as if it were now.'],
+      ['Le pont', 'This one tells it in the past, and leaves out two verbs.'],
+      ['La forêt', 'A voice in the trees. You will have to listen.'],
+      ['La gare', 'He hurt himself running away. Running from what?'],
+      ['Les halles', 'She was doing the ironing, or so she says.'],
+      ['Le canal', 'How did the culprit leave? By road, rail or river?'],
+      ['La tour Eiffel', 'The lights come back on. It was a surprise party.']] },
+    y4x: { title: 'Le raccourci', text: 'Gaston swears he knows a short cut to Paris. It leaves the main road behind the school and goes straight into the mist. Short cuts take longer, of course, but this one has a café.', stops: [
+      ['Le gymnase', 'Everyone inside has a hobby. Swap yours for directions.'],
+      ['La photo', 'A family portrait hangs on a tree. Who are all these people?'],
+      ['Les maisons', 'One big house, one small one, and a snail’s.'],
+      ['Le café', 'The café! Order something before Gaston eats it all.'],
+      ['Le poste-frontière', 'The guard wants to know where you come from. Then the tower appears.']] },
+    y5x: { title: 'La fête du village', text: 'The road to Paris runs through a village on its feast day, and nobody is allowed past without joining in. Eat, dress up, play and sing. The mist leaves when the music starts.', stops: [
+      ['Le banquet', 'The table is a hundred metres long. Ask for some of everything.'],
+      ['Le défilé', 'Choose a costume. The colours must match, in both senses.'],
+      ['Le tournoi', 'Jouer or faire? Pick the right verb and you are in the team.'],
+      ['Le bal', 'Last dance, last lesson. Behind the band, the Eiffel Tower lights up.']] },
     y4s: { title: 'Le trésor de Gaston', text: 'Gaston has hidden his treasure somewhere between here and Paris, and now he has forgotten where. He did leave clues. The mist covers every one of them. Finish an activity and a little more of the road appears.', stops: [
       ['L’école', 'The first clue is in the classroom. Look on, under and behind everything.'],
       ['Le jardin', 'The second clue is next to something. Next to what?'],
