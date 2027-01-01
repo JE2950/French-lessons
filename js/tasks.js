@@ -265,7 +265,8 @@
   function quizBank(t, n = 4) {
     const W = t.items || [], out = [];
     W.forEach(([fr, en, p], i) => {
-      const others = shuffle(W.filter((_, k) => k !== i && W[k][0] !== fr && W[k][1] !== en)).slice(0, n - 1); if (others.length < 2) return;
+      const kind = w => (/^\d/.test(w[2] || '') ? 'n' : '') + (/^(je |j’|tu |ils? |elles? |nous |vous )/.test(w[0]) ? 'v' : /^(un |une |des |du |de l|le |la |les |l’|ma |mon |mes )/.test(w[0]) ? 'd' : words(w[0]).length > 1 ? 'p' : 'w');
+      const pool = W.filter((_, k) => k !== i && W[k][0] !== fr && W[k][1] !== en), same = shuffle(pool.filter(w => kind(w) === kind(W[i]))), others = same.concat(shuffle(pool.filter(w => kind(w) !== kind(W[i])))).slice(0, n - 1);   // wrong answers of the same kind come first if (others.length < 2) return;
       if (t.pics && p) { out.push({ pic: p, answers: [fr].concat(others.map(o => o[0])), fr }); return; }
       out.push(i % 2 ? { q: fr, answers: [en].concat(others.map(o => o[1])), fr } : { q: en, answers: [fr].concat(others.map(o => o[0])), fr });
     });
