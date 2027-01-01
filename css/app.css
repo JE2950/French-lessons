@@ -95,3 +95,4 @@ input.fr,textarea.fr{border:2px solid var(--hair-2);border-radius:14px;backgroun
 .sea{background:linear-gradient(rgba(6,40,92,.25),rgba(6,30,80,.72)),center/cover url(../img/game/sea.webp),linear-gradient(#4aa9e9,#0a3871)}
 .tpage td:first-child{white-space:nowrap}#t-ans td:first-child,#t-res td:first-child{white-space:normal}
 @media print{.print-help{columns:2;column-gap:9mm}.print-help section{margin-bottom:10px}.print-help .wl{grid-template-columns:1fr 1fr;gap:3px 10px}.print-help table,.print-help .sb ul,.print-help .wl{font-size:10.5pt}}
+.rider{pointer-events:none;z-index:2}.stop{margin-top:6.5%}
