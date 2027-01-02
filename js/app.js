@@ -13,8 +13,8 @@
   const swapPics = o => { if (Array.isArray(o)) o.forEach((x, i) => { if (typeof x === 'string') { if (x.startsWith('pic:') && !F.havePic(x.slice(4)) && meaning[x.slice(4)]) o[i] = meaning[x.slice(4)]; } else swapPics(x); }); else if (o && typeof o === 'object') Object.values(o).forEach(swapPics); };
   Object.values(window.LESSONS).forEach(l => { l.words.forEach(w => { if (w[2] && !F.havePic(w[2])) w[2] = undefined; }); ['quiz', 'match', 'arcade', 'gym', 'memory', 'extra'].forEach(k => swapPics(l[k])); });
   const READY = window.READY || {};   // how many lessons are live in each group
-  const L = id => { const l = window.LESSONS[id]; return l && l.n <= (READY[l.group] ?? 99) ? l : null; };
-  const list = g => Object.values(window.LESSONS).filter(l => l.group === g && l.n <= (READY[g] ?? 99)).sort((a, b) => a.n - b.n);
+  const L = id => { const l = window.LESSONS[id]; return l && l.n <= (READY[l.group] ?? (window.READY ? 0 : 99)) ? l : null; };
+  const list = g => Object.values(window.LESSONS).filter(l => l.group === g && l.n <= (READY[g] ?? (window.READY ? 0 : 99))).sort((a, b) => a.n - b.n);
   let live = null, teacher = false, board = false; try { teacher = sessionStorage.getItem('fl-teacher') === '1'; } catch (e) {}
 
   const TITLE = { cards: 'New words', learn: 'How it works', match: 'Quick match', pairs: 'Matching pairs', find: 'Find the match', maze: 'Maze chase', plane: 'Balloon flight', mole: 'Whack-a-mole', anagram: 'Anagrams', hangman: 'Hangman', sort: 'Sort it', fish: 'La Pêche', wheel: 'Spin the wheel', mcq: 'Choose the answer', type: 'Write it', dict: 'Dictation', gap: 'Fill the gap', echo: 'Faulty echo', swap: 'Catch it, swap it', intruder: 'Spot the intruder', fix: 'Correct the mistake', vowels: 'Missing vowels', flow: 'Break the flow', puzzle: 'Sentence puzzle', sylla: 'Sylla-bees', spell: 'Spell it', speak: 'Say it', table: 'Verb table', tangled: 'Tangled translation', write: 'Write your own', vite: 'Vrai ou faux', morpion: 'Beat Gaston', bingo: 'Loto', slot: 'Verb machine', reveal: 'Clear the mist', boxes: 'Mystery boxes', race: 'Race to the line', simon: 'Follow the echo' };
