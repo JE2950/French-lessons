@@ -283,7 +283,7 @@ addLesson({
 
 addLesson({
   group: 'y5m', n: 11, verbs: ['avoir', 'etre'], title: 'Révision et Noël', sub: 'The whole term, and Christmas in France',
-  words: [['Noël', 'Christmas', 'cadeau'], ['Joyeux Noël !', 'Merry Christmas!'], ['le père Noël', 'Father Christmas'], ['un sapin', 'a Christmas tree'], ['un cadeau', 'a present'], ['une boule', 'a bauble'], ['une étoile', 'a star'], ['la bûche de Noël', 'the Yule log', 'gateau'], ['la neige', 'the snow', 'neige'], ['un renne', 'a reindeer'], ['le réveillon', 'Christmas Eve dinner', 'diner'], ['je voudrais', 'I would like'], ['le vingt-cinq décembre', 'the 25th of December']],
+  words: [['Noël', 'Christmas', 'cadeau'], ['Joyeux Noël !', 'Merry Christmas!'], ['le père Noël', 'Father Christmas', 'perenoel'], ['un sapin', 'a Christmas tree', 'sapin'], ['un cadeau', 'a present'], ['une boule', 'a bauble', 'bouledenoel'], ['une étoile', 'a star', 'etoile'], ['la bûche de Noël', 'the Yule log', 'buche'], ['la neige', 'the snow', 'neige'], ['un renne', 'a reindeer', 'renne'], ['le réveillon', 'Christmas Eve dinner', 'diner'], ['je voudrais', 'I would like'], ['le vingt-cinq décembre', 'the 25th of December']],
   learn: [
     { h: 'Christmas in France', rows: [['le réveillon', 'a long dinner on the 24th'], ['la bûche', 'a cake shaped like a log'], ['les chaussures', 'children leave out shoes, not stockings']] },
     { h: 'A letter to Father Christmas', rows: [['Cher père Noël,', 'Dear Father Christmas,'], ['Je voudrais un vélo.', 'I would like a bike.'], ['s’il te plaît', 'please']] },

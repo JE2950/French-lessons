@@ -111,3 +111,6 @@ input.fr,textarea.fr{border:2px solid var(--hair-2);border-radius:14px;backgroun
 button,a,.card,.arc,.mainpane{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}.sc.hit{animation:hit .25s}@keyframes hit{50%{transform:scale(1.35)}}
 
 .mw{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.mw li{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;font-size:20px}.mw i{font-style:normal;color:var(--text-2);margin-left:auto;text-align:right;font-size:17px}.bmw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vh 3vw;width:96%;text-align:left;font-size:clamp(17px,min(2vw,3.7vh),30px)}.bmw i{font-style:normal;color:var(--text-2);margin-left:.6em}
+
+/* Clock faces need to be big enough to read */
+.pics-s .clock.pic,.pics-m .clock.pic,.bgrid .clock.pic{--s:104px;width:104px;height:104px}.pics-xs .clock.pic{--s:54px;width:54px;height:54px}

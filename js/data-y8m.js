@@ -313,7 +313,7 @@ addLesson({
 
 addLesson({
   group: 'y8m', n: 12, verbs: ['recevoir', 'boire', 'offrir'], title: 'On fait la fête', sub: 'Celebrations, food and presents',
-  words: [['une fête', 'a party, a festival', 'gateau'], ['un mariage', 'a wedding'], ['inviter', 'to invite'], ['offrir', 'to give (a present)', 'cadeau'], ['recevoir', 'to receive'], ['les invités', 'the guests', 'famille'], ['un feu d’artifice', 'a firework display'], ['Pâques', 'Easter', 'oeufspaques'], ['la fête nationale', 'the national holiday'], ['le repas', 'the meal', 'diner'], ['une bougie', 'a candle'], ['souffler', 'to blow out'], ['s’amuser', 'to have fun', 'danser'], ['félicitations !', 'congratulations!']],
+  words: [['une fête', 'a party, a festival', 'gateau'], ['un mariage', 'a wedding'], ['inviter', 'to invite'], ['offrir', 'to give (a present)', 'cadeau'], ['recevoir', 'to receive'], ['les invités', 'the guests', 'famille'], ['un feu d’artifice', 'a firework display'], ['Pâques', 'Easter', 'oeufspaques'], ['la fête nationale', 'the national holiday'], ['le repas', 'the meal', 'diner'], ['une bougie', 'a candle', 'bougie'], ['souffler', 'to blow out'], ['s’amuser', 'to have fun', 'danser'], ['félicitations !', 'congratulations!']],
   learn: [
     { h: 'Giving and getting', rows: [['j’offre, il offre, nous offrons', 'offrir: endings like an -er verb'], ['j’ai offert', 'I gave'], ['je reçois, j’ai reçu', 'I get, I got']] },
     { h: 'To him, to her, to them', rows: [['Je lui offre un livre.', 'I give him, or her, a book.'], ['Je leur offre des fleurs.', 'I give them flowers.']], tip: 'Extension: lui and leur go before the verb.' },

@@ -226,7 +226,7 @@ addLesson({
 
 addLesson({
   group: 'y6m', n: 9, verbs: ['manger', 'fêter'], title: 'Noël dans le monde', sub: 'Christmas in French-speaking countries',
-  words: [['fêter', 'to celebrate'], ['le réveillon', 'the Christmas Eve meal', 'diner'], ['la dinde', 'turkey'], ['des huîtres', 'oysters'], ['la bûche de Noël', 'the Yule log', 'gateau'], ['un sapin', 'a Christmas tree'], ['une crèche', 'a nativity scene'], ['un marché de Noël', 'a Christmas market'], ['une carte', 'a card'], ['des cadeaux', 'presents', 'cadeau'], ['chanter', 'to sing', 'chanter'], ['à minuit', 'at midnight', 'bonnenuit'], ['il neige', 'it snows', 'neige']],
+  words: [['fêter', 'to celebrate'], ['le réveillon', 'the Christmas Eve meal', 'diner'], ['la dinde', 'turkey', 'dinde'], ['des huîtres', 'oysters'], ['la bûche de Noël', 'the Yule log', 'buche'], ['un sapin', 'a Christmas tree', 'sapin'], ['une crèche', 'a nativity scene'], ['un marché de Noël', 'a Christmas market'], ['une carte', 'a card'], ['des cadeaux', 'presents', 'cadeau'], ['chanter', 'to sing', 'chanter'], ['à minuit', 'at midnight', 'bonnenuit'], ['il neige', 'it snows', 'neige']],
   learn: [
     { h: 'Some food', rows: [['On mange de la dinde.', 'People eat turkey.'], ['On mange du fromage.', 'People eat cheese.'], ['On mange des huîtres.', 'People eat oysters.']], tip: 'Du, de la, de l’, des. French always says some.' },
     { h: 'Four Christmases', rows: [['en France', 'le réveillon on the 24th, shoes by the tree'], ['au Québec', 'snow, and a meat pie called tourtière'], ['à la Réunion', 'summer, and a picnic on the beach'], ['en Belgique', 'Saint Nicolas brings presents on 6 December']] },

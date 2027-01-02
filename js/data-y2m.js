@@ -1,4 +1,4 @@
-/* Year 2, Michaelmas: the alphabet, the wider family and the body. Follows the Pre-Prep Year 2 plans. Lesson 3 waits for the body pictures. */
+/* Year 2, Michaelmas: the alphabet, the wider family, the body and Christmas. Follows the Pre-Prep Year 2 plans. */
 {
 const P = k => 'pic:' + k;
 
@@ -66,5 +66,27 @@ addLesson({
   extra: ['boxes', 'wheel'],
   short: 'Skip Follow the echo and the sentence puzzle.',
   notes: { aim: ['Name ten parts of the body.', 'Play Jacques a dit.'], watch: ['un œil, des yeux: the plural is a different word.', 'The d of pied and the s of bras are silent.'], talk: [['Jacques a dit…', 'Play it, then let him be Jacques.']], src: 'Pre-Prep Year 2 plans, Michaelmas (the body, Jacques a dit).' }
+});
+
+addLesson({
+  group: 'y2m', n: 4, title: 'Noël', sub: 'Christmas words, and Christmas in France',
+  words: [['joyeux Noël !', 'Merry Christmas!'], ['le père Noël', 'Father Christmas', 'perenoel'], ['un sapin', 'a Christmas tree', 'sapin'], ['un cadeau', 'a present', 'cadeau'], ['une étoile', 'a star', 'etoile'], ['une bougie', 'a candle', 'bougie'], ['un renne', 'a reindeer', 'renne'], ['un traîneau', 'a sleigh', 'traineau'], ['un bonhomme de neige', 'a snowman', 'bonhommeneige'], ['la bûche', 'the Yule log', 'buche'], ['la cheminée', 'the fireplace', 'cheminee']],
+  help: { gram: [{ h: 'Christmas in France', rows: [['la bûche', 'a chocolate cake like a log'], ['les chaussures', 'children put out shoes, not stockings'], ['le père Noël', 'he fills the shoes', 'perenoel']], note: 'Say joyeux like zhwa-yuh.' }] },
+  quiz: [['Merry Christmas!', 'joyeux Noël !', 'bonne nuit !', 'au revoir !'], ['a star: une ___', 'étoile', 'bougie', 'bûche'], ['a Christmas tree: un ___', 'sapin', 'renne', 'cadeau'], ['French children put out their…', 'shoes', 'hats', 'gloves']],
+  match: ['pairs', 'match'],
+  arcade: [{ type: 'sort', title: 'Un or une?', ins: 'Tap the right box.', rule: 'Une étoile, une bougie. The others are un.', boxes: ['un', 'une'], items: [['sapin', 0, 'sapin'], ['étoile', 1, 'etoile'], ['cadeau', 0, 'cadeau'], ['bougie', 1, 'bougie'], ['renne', 0, 'renne'], ['traîneau', 0, 'traineau'], ['bonhomme de neige', 0, 'bonhommeneige']] }, 'bingo', 'simon', 'mole'],
+  gym: [
+    { type: 'mcq', title: 'Tap what you hear', skill: 'Listening', ins: 'Listen, then tap the picture.', items: [{ say: 'un sapin', opts: [P('sapin'), P('etoile'), P('renne')] }, { say: 'une bougie', opts: [P('bougie'), P('buche'), P('cadeau')] }, { say: 'un traîneau', opts: [P('traineau'), P('sapin'), P('cheminee')] }, { say: 'le père Noël', opts: [P('perenoel'), P('bonhommeneige'), P('renne')] }, { say: 'la bûche', opts: [P('buche'), P('bougie'), P('etoile')] }] },
+    { type: 'gap', title: 'Fill the gap', ins: 'Listen, then tap the missing word.', listen: true, items: [{ fr: 'Joyeux {Noël} !', opts: ['sapin', 'jour'], pic: 'perenoel', en: 'Merry Christmas!' }, { fr: 'Voici un {sapin} vert.', opts: ['renne', 'cadeau'], pic: 'sapin', en: 'Here is a green Christmas tree.' }, { fr: 'J’ai un {cadeau} !', opts: ['traîneau', 'sapin'], pic: 'cadeau', en: 'I have a present!' }, { fr: 'Je vois une {étoile}.', opts: ['bougie', 'bûche'], pic: 'etoile', en: 'I can see a star.' }] },
+    { type: 'mcq', title: 'The snowman', skill: 'Reading', ins: 'Read it together. Then answer.', keep: true, textTitle: 'Le bonhomme de neige', text: [['Bonjour ! Je suis un bonhomme de neige. J’ai un chapeau noir et un gros nez orange.', 'Hello! I am a snowman. I have a black hat and a big orange nose.'], ['Le lapin aime mon nez. C’est une carotte ! Non, lapin, non !', 'The rabbit likes my nose. It is a carrot! No, rabbit, no!']], items: [{ q: 'Who is speaking?', opts: [P('bonhommeneige'), P('perenoel'), P('renne')] }, { q: 'What is black?', opts: [P('chapeau'), P('nez'), P('lapin')] }, { q: 'What is the nose?', opts: [P('carotte'), P('pomme'), P('bougie')] }, { q: 'Who wants to eat it?', opts: [P('lapin'), P('chien'), P('renne')] }] },
+    { type: 'puzzle', title: 'Build the sentence', items: [{ fr: 'Voici le père Noël.', en: 'Here is Father Christmas.', say: true, pic: 'perenoel' }, { fr: 'Je vois un renne.', en: 'I can see a reindeer.', say: true, pic: 'renne' }, { fr: 'J’ai un gros cadeau.', en: 'I have a big present.', say: true, pic: 'cadeau' }] }
+  ],
+  memory: [
+    { type: 'spell', items: [{ fr: 'sapin', pic: 'sapin', en: 'Christmas tree' }, { fr: 'renne', pic: 'renne', en: 'reindeer' }, { fr: 'étoile', pic: 'etoile', en: 'star' }, { fr: 'cadeau', pic: 'cadeau', en: 'present' }] },
+    { type: 'speak', keep: true, items: [{ q: 'Say Merry Christmas!', fr: 'Joyeux Noël !', pic: 'perenoel', tip: 'Joyeux…' }, { q: 'What is it?', fr: 'un sapin', pic: 'sapin', tip: 'un…' }, { q: 'What is it?', fr: 'une étoile', pic: 'etoile', tip: 'une…' }] }
+  ],
+  extra: ['boxes', 'wheel'],
+  short: 'Skip Follow the echo and the sentence puzzle.',
+  notes: { aim: ['Say Merry Christmas.', 'Name ten Christmas things.', 'Know two French traditions.'], watch: ['The x of joyeux is silent.'], talk: [['Ma lettre.', 'Write a label for a present: Pour maman. Joyeux Noël !']], src: 'Pre-Prep Year 2 plans, Michaelmas (Christmas).' }
 });
 }

@@ -112,7 +112,7 @@ addLesson({
 
 addLesson({
   group: 'y3s', n: 5, title: 'Chez le glacier', sub: 'Ordering an ice cream',
-  words: [['je voudrais', 'I would like'], ['une glace', 'an ice cream', 'glace'], ['à la vanille', 'vanilla', '#f6e7b4'], ['au chocolat', 'chocolate', '#6b3f23'], ['à la fraise', 'strawberry', '#f28aa5'], ['à la menthe', 'mint', '#9fe0c3'], ['au citron', 'lemon', '#f7e54a'], ['une boule', 'one scoop'], ['deux boules', 'two scoops'], ['s’il vous plaît', 'please', 'svp'], ['merci', 'thank you', 'merci'], ['c’est combien ?', 'how much is it?'], ['voilà', 'here you are']],
+  words: [['je voudrais', 'I would like'], ['une glace', 'an ice cream', 'glace'], ['à la vanille', 'vanilla', '#f6e7b4'], ['au chocolat', 'chocolate', '#6b3f23'], ['à la fraise', 'strawberry', '#f28aa5'], ['à la menthe', 'mint', '#9fe0c3'], ['au citron', 'lemon', '#f7e54a'], ['une boule', 'one scoop', 'bouledenoel'], ['deux boules', 'two scoops'], ['s’il vous plaît', 'please', 'svp'], ['merci', 'thank you', 'merci'], ['c’est combien ?', 'how much is it?'], ['voilà', 'here you are']],
   learn: [
     { h: 'Order politely', rows: [['Je voudrais une glace, s’il vous plaît.', 'I would like an ice cream, please.']], tip: 'S’il vous plaît is for a grown-up. To a friend, say s’il te plaît.' },
     { h: 'Flavours', rows: [['une glace au chocolat', 'chocolate'], ['une glace au citron', 'lemon'], ['une glace à la vanille', 'vanilla'], ['une glace à la fraise', 'strawberry']], tip: 'Au for le words, à la for la words.' },

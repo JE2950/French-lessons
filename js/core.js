@@ -107,7 +107,7 @@ function fxDone() { return fxLive() ? new Promise(res => { const t = setInterval
     const one = () => {
       if (/^#[0-9a-f]{3,6}$/i.test(k)) return `<span class="pic swatch" style="background:${k}"></span>`;
       if (/^\d+$/.test(k)) return `<span class="pic numeral">${k}</span>`;
-      if ((window.PICS || {})[k]) return `<img class="pic" src="img/pic/${k}.webp" alt="" draggable="false">`;
+      if ((window.PICS || {})[k]) return `<img class="pic${/^h\d{4}$/.test(k) ? ' clock' : ''}" src="img/pic/${k}.webp" alt="" draggable="false">`;
       const e = (window.EMOJI || {})[k]; if (!e) return '';   // picture not drawn yet: show nothing
      
       return `<span class="pic emoji">${esc(e)}</span>`;

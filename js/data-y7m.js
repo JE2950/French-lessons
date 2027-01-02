@@ -172,7 +172,7 @@ addLesson({
 
 addLesson({
   group: 'y7m', n: 7, verbs: ['pc:manger', 'manger', 'ouvrir'], title: 'Noël, hier et demain', sub: 'Christmas in three tenses',
-  words: [['l’année dernière', 'last year'], ['cette année', 'this year'], ['chaque année', 'every year'], ['j’ai reçu', 'I received', 'cadeau'], ['j’ai ouvert', 'I opened'], ['j’ai offert', 'I gave (a present)'], ['décorer le sapin', 'to decorate the tree'], ['la messe de minuit', 'midnight mass', 'eglise'], ['le repas de Noël', 'Christmas dinner', 'diner'], ['la dinde aux marrons', 'turkey with chestnuts'], ['rendre visite à', 'to visit (a person)'], ['des décorations', 'decorations'], ['une guirlande', 'a garland, tinsel'], ['bonne année !', 'happy New Year!']],
+  words: [['l’année dernière', 'last year'], ['cette année', 'this year'], ['chaque année', 'every year'], ['j’ai reçu', 'I received', 'cadeau'], ['j’ai ouvert', 'I opened'], ['j’ai offert', 'I gave (a present)'], ['décorer le sapin', 'to decorate the tree', 'sapin'], ['la messe de minuit', 'midnight mass', 'eglise'], ['le repas de Noël', 'Christmas dinner', 'diner'], ['la dinde aux marrons', 'turkey with chestnuts', 'dinde'], ['rendre visite à', 'to visit (a person)'], ['des décorations', 'decorations', 'bouledenoel'], ['une guirlande', 'a garland, tinsel', 'guirlande'], ['bonne année !', 'happy New Year!']],
   learn: [
     { h: 'Three Christmases', rows: [['L’année dernière, nous sommes allés chez ma tante.', 'past'], ['Chaque année, nous décorons le sapin.', 'present'], ['Cette année, je vais faire une bûche.', 'future']] },
     { h: 'Three participles for presents', rows: [['j’ai reçu un vélo', 'I got: recevoir'], ['j’ai offert un livre à mon père', 'I gave: offrir'], ['j’ai ouvert mes cadeaux', 'I opened: ouvrir']] },

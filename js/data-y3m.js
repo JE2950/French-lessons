@@ -213,7 +213,7 @@ addLesson({
 
 addLesson({
   group: 'y3m', n: 9, title: 'Noël', sub: 'Christmas in France',
-  words: [['joyeux Noël !', 'Merry Christmas!'], ['le père Noël', 'Father Christmas'], ['un cadeau', 'a present', 'cadeau'], ['un sapin', 'a Christmas tree'], ['une étoile', 'a star'], ['une boule rouge', 'a red bauble'], ['un gâteau', 'a cake', 'gateau'], ['la neige', 'the snow', 'neige'], ['une cloche', 'a bell', 'cloche'], ['une bougie', 'a candle'], ['les chaussures', 'the shoes', 'chaussures'], ['la famille', 'the family', 'famille']],
+  words: [['joyeux Noël !', 'Merry Christmas!'], ['le père Noël', 'Father Christmas', 'perenoel'], ['un cadeau', 'a present', 'cadeau'], ['un sapin', 'a Christmas tree', 'sapin'], ['une étoile', 'a star', 'etoile'], ['une boule rouge', 'a red bauble', 'bouledenoel'], ['un gâteau', 'a cake', 'gateau'], ['la neige', 'the snow', 'neige'], ['une cloche', 'a bell', 'cloche'], ['une bougie', 'a candle', 'bougie'], ['les chaussures', 'the shoes', 'chaussures'], ['la famille', 'the family', 'famille']],
   learn: [
     { h: 'What happens in France', rows: [['le vingt-quatre décembre', 'a big family dinner'], ['la bûche de Noël', 'a cake like a log'], ['les chaussures', 'shoes go by the tree, ready for presents']] },
     { h: 'Say it', rows: [['Joyeux Noël !', 'Merry Christmas!'], ['Bonne année !', 'Happy New Year!']] },
